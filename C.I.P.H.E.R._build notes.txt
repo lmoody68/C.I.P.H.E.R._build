@@ -1,0 +1,20 @@
+please review the folder                                       
+  C:\Users\lesli\Documents\C.I.P.H.E.R._build and develop a      
+  plan to build this AI assistant... don't build anything        
+  yet just review the files and develop the plan to bring        
+  this project to production... review the N.O.R.M.A.            
+  project and see if we can impliment some of the same           
+  technologies in that project for the C.I.P.H.E.R.              
+  project... analyze the files and produce a report with a       
+╭─ Claude Code ─────────────────────────────────────────────────╮│                                                               ││                     Welcome back Leslie!                      ││                                                               ││                                                               ││                            ▐▛███▜▌                            ││                           ▝▜█████▛▘                           ││                             ▘▘ ▝▝                             ││                                                               ││                                                               ││                           Opus 4.5                            ││                          Claude Pro                           ││                ~\Documents\C.I.P.H.E.R._build                 ││                                                               │╰───────────────────────────────────────────────────────────────╯
+❯ please review the folder                                       
+  C:\Users\lesli\Documents\C.I.P.H.E.R._build and develop a      
+  plan to build this AI assistant... don't build anything        
+  yet just review the files and develop the plan to bring        
+  this project to production... review the N.O.R.M.A.            
+  project and see if we can impliment some of the same           
+  technologies in that project for the C.I.P.H.E.R.              
+  project... analyze the files and produce a report with a       
+  step-by-step guide to build this project with your             
+  assistance                                                     
+  ⎿  You've hit your limit · resets Jan 14, 11am (America/Chicago)

@@ -1,0 +1,39 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.so
+
+# Virtual Environments
+.venv/
+venv/
+
+# IDE
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Logs & cache
+*.log
+.cache/
+
+# Data & local DB
+cipher_sessions.db
+*.sqlite
+*.db
+
+# Environments
+.env
+.env.*
+
+# Build outputs
+build/
+dist/
+
+# Notebooks
+.ipynb_checkpoints/
+
+# Misc
+*.tmp
+*.bak

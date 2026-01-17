@@ -1,0 +1,8 @@
+numpy
+faiss-cpu
+sentence-transformers
+speechrecognition
+pyttsx3
+pyspellchecker
+fastapi>=0.100
+uvicorn>=0.20
