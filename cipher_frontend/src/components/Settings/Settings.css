@@ -1,0 +1,267 @@
+/**
+ * Settings.css
+ * Agent C5 — C.I.P.H.E.R. v3.0 Settings Companion Stylesheet
+ * N.O.R.M.A. pattern: companion CSS for Settings + ProviderStatus.
+ *
+ * Fonts : Orbitron (headings), Rajdhani (body), Share Tech Mono (mono)
+ * Colors: #0a0a0f bg, #00d4ff cyan, #e0e0e0 text
+ */
+
+/* ================================================================== */
+/*  Settings Section Cards                                            */
+/* ================================================================== */
+.settings-section {
+  position: relative;
+  transition: box-shadow 0.25s ease;
+}
+
+.settings-section:hover {
+  box-shadow: 0 0 18px rgba(0, 212, 255, 0.06);
+}
+
+/* Section divider — visual separator between stacked sections */
+.settings-section + .settings-section {
+  margin-top: 20px;
+}
+
+/* ================================================================== */
+/*  Toggle Switch                                                     */
+/* ================================================================== */
+.settings-toggle {
+  position: relative;
+  display: inline-block;
+  width: 48px;
+  height: 26px;
+  flex-shrink: 0;
+  cursor: pointer;
+}
+
+.settings-toggle input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+  position: absolute;
+}
+
+.settings-toggle-slider {
+  position: absolute;
+  inset: 0;
+  background: #333;
+  border-radius: 26px;
+  transition: background 0.25s ease, box-shadow 0.25s ease;
+}
+
+.settings-toggle-slider::before {
+  content: '';
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  left: 3px;
+  bottom: 3px;
+  background: #e0e0e0;
+  border-radius: 50%;
+  transition: transform 0.25s ease;
+}
+
+/* Checked / ON state — cyan */
+.settings-toggle input:checked + .settings-toggle-slider {
+  background: #00d4ff;
+  box-shadow: 0 0 10px rgba(0, 212, 255, 0.4);
+}
+
+.settings-toggle input:checked + .settings-toggle-slider::before {
+  transform: translateX(22px);
+}
+
+/* Focused state for a11y */
+.settings-toggle input:focus-visible + .settings-toggle-slider {
+  outline: 2px solid #00d4ff;
+  outline-offset: 2px;
+}
+
+/* Small variant used inside provider cards */
+.settings-toggle--small {
+  width: 38px;
+  height: 22px;
+}
+
+.settings-toggle--small .settings-toggle-slider::before {
+  width: 16px;
+  height: 16px;
+}
+
+.settings-toggle--small input:checked + .settings-toggle-slider::before {
+  transform: translateX(16px);
+}
+
+/* ================================================================== */
+/*  Slider Styling (TTS rate / pitch)                                 */
+/* ================================================================== */
+.settings-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 140px;
+  height: 6px;
+  background: #222;
+  border-radius: 3px;
+  outline: none;
+  transition: background 0.2s ease;
+}
+
+.settings-slider:hover {
+  background: #2a2a2a;
+}
+
+/* Webkit track */
+.settings-slider::-webkit-slider-runnable-track {
+  height: 6px;
+  border-radius: 3px;
+}
+
+/* Webkit thumb */
+.settings-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #00d4ff;
+  border: 2px solid #0a0a0f;
+  cursor: pointer;
+  margin-top: -6px;
+  box-shadow: 0 0 6px rgba(0, 212, 255, 0.5);
+  transition: box-shadow 0.2s ease, transform 0.15s ease;
+}
+
+.settings-slider::-webkit-slider-thumb:hover {
+  box-shadow: 0 0 12px rgba(0, 212, 255, 0.7);
+  transform: scale(1.15);
+}
+
+/* Firefox thumb */
+.settings-slider::-moz-range-thumb {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #00d4ff;
+  border: 2px solid #0a0a0f;
+  cursor: pointer;
+  box-shadow: 0 0 6px rgba(0, 212, 255, 0.5);
+}
+
+.settings-slider::-moz-range-track {
+  height: 6px;
+  background: #222;
+  border-radius: 3px;
+}
+
+/* Disabled state */
+.settings-slider:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.settings-slider:disabled::-webkit-slider-thumb {
+  background: #555;
+  box-shadow: none;
+}
+
+.settings-slider:disabled::-moz-range-thumb {
+  background: #555;
+  box-shadow: none;
+}
+
+/* ================================================================== */
+/*  Provider Grid (responsive via CSS fallback)                       */
+/* ================================================================== */
+.provider-grid {
+  display: grid;
+  gap: 12px;
+}
+
+/* Mobile: 1 column */
+@media (max-width: 600px) {
+  .provider-grid {
+    grid-template-columns: 1fr !important;
+  }
+
+  .settings-slider {
+    width: 110px;
+  }
+}
+
+/* Tablet: 2 columns */
+@media (min-width: 601px) and (max-width: 1024px) {
+  .provider-grid {
+    grid-template-columns: repeat(2, 1fr) !important;
+  }
+}
+
+/* Desktop: 3 columns */
+@media (min-width: 1025px) {
+  .provider-grid {
+    grid-template-columns: repeat(3, 1fr) !important;
+  }
+}
+
+/* ================================================================== */
+/*  Provider Card hover                                               */
+/* ================================================================== */
+.provider-card {
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+
+.provider-card:hover {
+  border-color: rgba(0, 212, 255, 0.35) !important;
+  box-shadow: 0 0 14px rgba(0, 212, 255, 0.1);
+}
+
+/* ================================================================== */
+/*  Status Indicator Dot Pulse Animation                              */
+/* ================================================================== */
+@keyframes providerPulse {
+  0%,
+  100% {
+    box-shadow: 0 0 4px rgba(0, 255, 136, 0.4);
+    opacity: 1;
+  }
+  50% {
+    box-shadow: 0 0 10px rgba(0, 255, 136, 0.8);
+    opacity: 0.85;
+  }
+}
+
+.provider-status-dot--pulse {
+  animation: providerPulse 2s ease-in-out infinite;
+}
+
+/* ================================================================== */
+/*  About Section                                                     */
+/* ================================================================== */
+.settings-about {
+  text-align: center;
+}
+
+.settings-about a {
+  position: relative;
+  text-decoration: none;
+}
+
+.settings-about a::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: 0;
+  height: 1px;
+  background: #00d4ff;
+  transition: width 0.25s ease;
+}
+
+.settings-about a:hover::after {
+  width: 100%;
+}
+
+.settings-about a:hover {
+  opacity: 0.85;
+}

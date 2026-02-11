@@ -29,7 +29,15 @@ from technical_resolution_engine import TechnicalResolutionEngine
 from cybersecurity_resolution_engine import CybersecurityResolutionEngine
 from multi_llm_provider import MultiLLMProvider
 from modules.job_intelligence import JobScraperOrchestrator
+from resume_loader import (
+    load_resume_from_file,
+    load_resume_from_url,
+    load_sample_resume,
+    ResumeLoadError,
+    clamp_length,
+)
 from spell_checker import get_default_service
+from language_manager import get_language_manager, t, show_language_selector
 
 # =========================
 # DATABASE SETUP FOR SESSION LOGGING (Cloud-Ready)
@@ -40,6 +48,9 @@ Base = declarative_base()
 db_url = os.getenv("CIPHER_DB_URL", "sqlite:///cipher_sessions.db")
 engine = create_engine(db_url, echo=False)
 SessionLocal = sessionmaker(bind=engine)
+
+# Initialize language manager
+language_mgr = get_language_manager()
 
 class ResolutionSession(Base):
     __tablename__ = "resolution_sessions"
@@ -117,6 +128,7 @@ LLM_STATUS = MultiLLMProvider(enable_free_only=True)
 # TOGGLE OPTIONS
 # =========================
 VOICE_HINTS_ENABLED = False
+SPELLCHECK_ENABLED = True
 
 # =========================
 # VOICE ENGINE SETUP
@@ -239,16 +251,6 @@ def mock_interview():
     else:
         speak("Select a job role.")
         job_text = input("Job Role: ")
-        # Auto spell-check role input (non-destructive if no suggestions)
-        sc = get_default_service()
-        if sc.is_available():
-            findings = sc.find_misspellings(job_text)
-            if findings:
-                mapping = {it["word"]: (it["suggestions"][0] if it["suggestions"] else it["word"]) for it in findings}
-                corrected = sc.apply_corrections(job_text, mapping)
-                if corrected != job_text:
-                    print(f"(Auto-corrected: '{job_text}' → '{corrected}')")
-                    job_text = corrected
 
     engine = InterviewEngine(
         resume_text=resume_text,
@@ -299,7 +301,7 @@ def ask_technical_question():
 
     # Auto spell-check pass (technical terms-aware)
     sc = get_default_service()
-    if sc.is_available():
+    if SPELLCHECK_ENABLED and sc.is_available():
         findings = sc.find_misspellings(question)
         if findings:
             mapping = {it["word"]: (it["suggestions"][0] if it["suggestions"] else it["word"]) for it in findings}
@@ -339,7 +341,7 @@ def ask_cybersecurity_question():
 
     # Auto spell-check pass (technical terms-aware)
     sc = get_default_service()
-    if sc.is_available():
+    if SPELLCHECK_ENABLED and sc.is_available():
         findings = sc.find_misspellings(question)
         if findings:
             mapping = {it["word"]: (it["suggestions"][0] if it["suggestions"] else it["word"]) for it in findings}
@@ -432,28 +434,12 @@ def scrape_jobs():
     print("\n--- JOB MARKET INTELLIGENCE ---")
     job_title = input("Job title to search for: ").strip()
     # Auto spell-check job title
-    sc = get_default_service()
-    if sc.is_available() and job_title:
-        findings = sc.find_misspellings(job_title)
-        if findings:
-            mapping = {it["word"]: (it["suggestions"][0] if it["suggestions"] else it["word"]) for it in findings}
-            corrected = sc.apply_corrections(job_title, mapping)
-            if corrected != job_title:
-                print(f"(Auto-corrected: '{job_title}' → '{corrected}')")
-                job_title = corrected
+    # Spell-check intentionally disabled for job inputs per user request
     if not job_title:
         speak("No job title entered.")
         return
     
     location = input("Location (city, state or 'Remote'): ").strip()
-    if sc.is_available() and location:
-        findings = sc.find_misspellings(location)
-        if findings:
-            mapping = {it["word"]: (it["suggestions"][0] if it["suggestions"] else it["word"]) for it in findings}
-            corrected = sc.apply_corrections(location, mapping)
-            if corrected != location:
-                print(f"(Auto-corrected: '{location}' → '{corrected}')")
-                location = corrected
     if not location:
         location = "Remote"
     
@@ -510,33 +496,47 @@ def analyze_skills_gap():
     print("\n--- SKILLS GAP ANALYSIS ---")
     print("This will analyze your skills against current job market demands.\n")
     
-    # Get sample resume or ask user
-    use_sample = input("Use sample resume for demo? (y/n): ").strip().lower()
-    
-    if use_sample == 'y':
-        from modules.job_intelligence.skills_gap_analyzer import create_sample_resume
-        resume_text = create_sample_resume()
-        print("Using sample resume...")
-        speak("Using sample resume for analysis")
-    else:
-        print("Paste your resume (or summarize your experience). Type 'END' on a new line when done:")
-        lines = []
-        while True:
-            line = input()
-            if line.strip().upper() == 'END':
-                break
-            lines.append(line)
-        resume_text = '\n'.join(lines)
+    print("Select resume input method:")
+    print("1) Paste text")
+    print("2) Load from file (.txt or .pdf)")
+    print("3) Use built-in sample (dev/security/pm)")
+    print("4) Fetch from URL (txt or pdf)")
 
-    # Advisory spell-check for resume (non-destructive)
-    sc = get_default_service()
-    if sc.is_available():
-        findings = sc.find_misspellings(resume_text)
-        if findings:
-            print("\nAdvisory: Potential typos identified in resume text:")
-            for item in findings[:10]:
-                sugg = ", ".join(item["suggestions"]) if item["suggestions"] else "(no suggestions)"
-                print(f"  • {item['word']}  →  {sugg}")
+    choice = input("Choice: ").strip()
+    resume_text = ""
+
+    try:
+        if choice == "2":
+            path = input("Enter file path: ").strip().strip('"')
+            resume_text = load_resume_from_file(path)
+        elif choice == "3":
+            sample = input("Choose sample [dev/security/pm]: ").strip().lower()
+            resume_text = load_sample_resume(sample)
+            print(f"Loaded sample resume: {sample}")
+            speak("Using built-in sample resume")
+        elif choice == "4":
+            url = input("Enter resume URL: ").strip()
+            allow_remote = os.getenv("CIPHER_ALLOW_RESUME_FETCH", "1") == "1"
+            resume_text = load_resume_from_url(url, allow_remote=allow_remote)
+            print("Fetched resume from URL")
+            speak("Fetched resume from URL")
+        else:
+            print("Paste your resume (or summarize your experience). Type 'END' on a new line when done:")
+            lines = []
+            while True:
+                line = input()
+                if line.strip().upper() == 'END':
+                    break
+                lines.append(line)
+            resume_text = '\n'.join(lines)
+    except ResumeLoadError as exc:
+        print(f"Error loading resume: {exc}")
+        speak("Could not load resume. Please try again.")
+        return
+
+    resume_text = clamp_length(resume_text)
+
+    # Spell-check intentionally disabled for resume input per user request
     
     if not resume_text or len(resume_text) < 20:
         print("Resume too short. Please provide more details.")
@@ -588,18 +588,20 @@ def analyze_skills_gap():
 
 
 def main_menu():
-    global VOICE_HINTS_ENABLED
+    global VOICE_HINTS_ENABLED, SPELLCHECK_ENABLED
     while True:
-        print("\n--- C.I.P.H.E.R. MAIN MENU ---")
-        print("1. Mock Interview")
-        print("2. Ask Technical Question")
-        print("3. Ask Cybersecurity Question")
-        print("4. View Session History")
-        print("5. Job Market Intelligence")
-        print("6. Skills Gap Analysis")
-        print("7. Toggle Voice Hints ({})".format("ON" if VOICE_HINTS_ENABLED else "OFF"))
-        print("8. Select Provider")
-        print("9. Quit")
+        print(f"\n{t('menu.main_title')}")
+        print(f"1. {t('menu.option_1')}")
+        print(f"2. {t('menu.option_2')}")
+        print(f"3. {t('menu.option_3')}")
+        print(f"4. {t('menu.option_4')}")
+        print(f"5. {t('menu.option_5')}")
+        print(f"6. {t('menu.option_6')}")
+        print(f"7. {t('menu.option_7', 'ON' if VOICE_HINTS_ENABLED else 'OFF')}")
+        print(f"8. {t('menu.option_8')}")
+        print(f"9. {t('menu.option_9')}")
+        print(f"10. {t('menu.option_10', 'ON' if SPELLCHECK_ENABLED else 'OFF')}")
+        print(f"11. {t('menu.option_11')}")
 
         choice = input("\nSelect option: ").strip()
         if choice == "1":
@@ -622,6 +624,11 @@ def main_menu():
         elif choice == "9":
             speak("Shutting down.")
             sys.exit(0)
+        elif choice == "10":
+            SPELLCHECK_ENABLED = not SPELLCHECK_ENABLED
+            speak(f"Spell check turned {'ON' if SPELLCHECK_ENABLED else 'OFF'}")
+        elif choice == "11":
+            show_language_selector()
         else:
             speak("Invalid selection.")
 

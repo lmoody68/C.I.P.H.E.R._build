@@ -1,0 +1,157 @@
+{
+  "language_code": "en",
+  "language_name": "English",
+  "app_name": "C.I.P.H.E.R.",
+  "app_description": "Centralized Intelligence Platform for Human Enhancement and Readiness",
+  
+  "menu": {
+    "main_title": "--- C.I.P.H.E.R. MAIN MENU ---",
+    "option_1": "Mock Interview",
+    "option_2": "Ask Technical Question",
+    "option_3": "Ask Cybersecurity Question",
+    "option_4": "View Session History",
+    "option_5": "Job Market Intelligence",
+    "option_6": "Skills Gap Analysis",
+    "option_7": "Toggle Voice Hints",
+    "option_8": "Select Provider",
+    "option_9": "Quit",
+    "option_10": "Toggle Spell Check",
+    "option_11": "Change Language",
+    "option_12": "Voice Transcriber"
+  },
+  
+  "prompts": {
+    "select_option": "Select option:",
+    "press_enter": "Press Enter to continue",
+    "job_title": "Job title to search for:",
+    "location": "Location (city, state or 'Remote'):",
+    "location_type": "Select location type:",
+    "location_type_1": "City, State (e.g., 'San Francisco, CA')",
+    "location_type_2": "Zipcode (e.g., '94102')",
+    "location_type_3": "Remote (search nationwide)",
+    "radius": "Search radius (miles):",
+    "radius_option_a": "Exact location only",
+    "radius_option_b": "25 miles",
+    "radius_option_c": "50 miles",
+    "radius_option_d": "75 miles",
+    "radius_option_e": "100 miles",
+    "radius_option_custom": "Custom (enter miles)",
+    "searching": "Searching for '{0}' in {1}...",
+    "enter_question": "Enter your {0} question:",
+    "resume_method": "Select resume input method:",
+    "resume_method_1": "Paste text",
+    "resume_method_2": "Load from file (.txt or .pdf)",
+    "resume_method_3": "Use built-in sample (dev/security/pm)",
+    "resume_method_4": "Fetch from URL (txt or pdf)",
+    "paste_resume": "Paste your resume (Ctrl+Z + Enter when done):",
+    "file_path": "Enter file path:",
+    "sample_type": "Choose sample [dev/security/pm]:",
+    "url": "Enter URL:"
+  },
+  
+  "messages": {
+    "welcome": "Welcome to C.I.P.H.E.R.! Let's build your IT career together.",
+    "found_jobs": "✓ Found {0} jobs",
+    "no_jobs": "No jobs found. Try different search terms.",
+    "goodbye": "Thank you for using C.I.P.H.E.R. Goodbye!",
+    "voice_on": "Voice hints: ON",
+    "voice_off": "Voice hints: OFF",
+    "spell_check_on": "Spell check: ON",
+    "spell_check_off": "Spell check: OFF",
+    "loading": "Loading...",
+    "error": "Error: {0}",
+    "success": "Success!",
+    "analyzing": "Analyzing...",
+    "processing": "Processing...",
+    "language_changed": "Language changed to: {0}"
+  },
+  
+  "job_search": {
+    "title": "--- JOB MARKET INTELLIGENCE ---",
+    "searching_message": "Searching for '{0}' in {1}...",
+    "results_found": "✓ Found {0} jobs",
+    "no_results": "No jobs found. Try different search terms.",
+    "job_details": "Job {0}:",
+    "company": "Company:",
+    "location": "Location:",
+    "salary": "Salary:",
+    "skills": "Skills:",
+    "type": "Type:",
+    "distance": "Distance:",
+    "miles_away": "{0} miles away",
+    "remote": "Remote",
+    "top_skills_title": "Top Skills in Market:",
+    "jobs_count": "{0} jobs"
+  },
+  
+  "skills_gap": {
+    "title": "--- SKILLS GAP ANALYSIS ---",
+    "description": "This will analyze your skills against current job market demands.",
+    "analyzing_market": "Analyzing job market...",
+    "report_title": "SKILLS GAP ANALYSIS REPORT",
+    "resume_skills": "Resume Skills Found:",
+    "market_skills": "Market Skills Required:",
+    "coverage": "Coverage:",
+    "matched": "Skills Matched:",
+    "missing": "Skills Missing:",
+    "top_missing_title": "TOP MISSING SKILLS (Highest Demand)",
+    "top_transferable_title": "TOP TRANSFERABLE SKILLS (You Have & Market Wants)",
+    "demand": "Demand:",
+    "avg_salary": "Avg Salary:",
+    "recommendations_title": "RECOMMENDATIONS",
+    "focus_learning": "• Focus on learning: {0}",
+    "highlight_expertise": "• Highlight existing expertise: {0}",
+    "upskilling_opportunity": "• Consider upskilling: You cover {0}% of market skills.",
+    "action_items": "ACTION ITEMS:",
+    "priority_learn": "→ Priority: Learn {0} - highest market demand",
+    "coverage_status": "→ Skill coverage at {0}% - {1}",
+    "valuable_skills": "→ You have {0} valuable skills - leverage these in interviews"
+  },
+  
+  "interview": {
+    "title": "--- MOCK INTERVIEW ---",
+    "job_title_prompt": "Job title you're interviewing for:",
+    "job_description_prompt": "Job description (optional, press Enter to skip):",
+    "starting": "Starting mock interview for: {0}",
+    "question": "Question {0}:",
+    "your_answer": "Your answer:",
+    "feedback": "Feedback:",
+    "continue": "Continue? (y/n):",
+    "session_complete": "Interview session complete!"
+  },
+  
+  "history": {
+    "title": "--- SESSION HISTORY ---",
+    "no_history": "No session history available.",
+    "session": "Session {0}:",
+    "timestamp": "Timestamp:",
+    "type": "Type:",
+    "question": "Question:",
+    "answer": "Answer:"
+  },
+  
+  "provider": {
+    "title": "--- SELECT PROVIDER ---",
+    "current": "Current provider: {0}",
+    "select_prompt": "Select provider:",
+    "provider_selected": "Provider switched to: {0}"
+  },
+  
+  "language_selector": {
+    "title": "--- CHANGE LANGUAGE / CAMBIAR IDIOMA / CHANGER LA LANGUE ---",
+    "current": "Current language: {0}",
+    "select": "Select language [1-12]:",
+    "option_1": "English",
+    "option_2": "Español (Spanish)",
+    "option_3": "Français (French)",
+    "option_4": "Deutsch (German)",
+    "option_5": "中文 (Chinese)",
+    "option_6": "日本語 (Japanese)",
+    "option_7": "한국어 (Korean)",
+    "option_8": "Português (Portuguese)",
+    "option_9": "Русский (Russian)",
+    "option_10": "العربية (Arabic)",
+    "option_11": "हिन्दी (Hindi)",
+    "option_12": "Italiano (Italian)"
+  }
+}

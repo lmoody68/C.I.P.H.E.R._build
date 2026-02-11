@@ -1,0 +1,43 @@
+{
+  "language_code": "ar",
+  "language_name": "العربية",
+  "app_name": "C.I.P.H.E.R.",
+  "menu": {
+    "main_title": "--- القائمة الرئيسية لـ C.I.P.H.E.R. ---",
+    "option_1": "مقابلة تجريبية",
+    "option_2": "طرح سؤال تقني",
+    "option_3": "طرح سؤال حول الأمن السيبراني",
+    "option_4": "عرض سجل الجلسات",
+    "option_5": "معلومات سوق العمل",
+    "option_6": "تحليل فجوات المهارات",
+    "option_7": "تبديل التلميحات الصوتية",
+    "option_8": "اختيار المزود",
+    "option_9": "خروج",
+    "option_10": "تبديل التدقيق الإملائي",
+    "option_11": "تغيير اللغة",
+    "option_12": "مُنسخ الصوت"
+  },
+  "prompts": {
+    "press_enter": "اضغط على Enter للمتابعة",
+    "select_option": "اختر الخيار:",
+    "job_title": "المسمى الوظيفي للبحث:",
+    "location": "الموقع (المدينة، الولاية أو 'عن بعد'):"
+  },
+  "messages": {
+    "welcome": "مرحباً بك في C.I.P.H.E.R.! لنبني معاً مسيرتك المهنية في تكنولوجيا المعلومات.",
+    "found_jobs": "✓ تم العثور على {0} وظيفة",
+    "no_jobs": "لم يتم العثور على وظائف. جرب مصطلحات بحث أخرى.",
+    "goodbye": "شكرًا لاستخدامك C.I.P.H.E.R. وداعًا!",
+    "error": "خطأ: {0}",
+    "success": "نجاح!",
+    "language_changed": "تم تغيير اللغة إلى: {0}"
+  },
+  "language_selector": {
+    "title": "--- تغيير اللغة / CHANGE LANGUAGE ---",
+    "current": "اللغة الحالية: {0}",
+    "select": "اختر اللغة [1-12]:",
+    "option_1": "English", "option_2": "Español", "option_3": "Français", "option_4": "Deutsch",
+    "option_5": "中文", "option_6": "日本語", "option_7": "한국어", "option_8": "Português",
+    "option_9": "Русский", "option_10": "العربية", "option_11": "हिन्दी", "option_12": "Italiano"
+  }
+}

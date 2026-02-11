@@ -1,0 +1,301 @@
+/* ============================================================
+   C.I.P.H.E.R. v3.0 — HomePage Styles
+   N.O.R.M.A. Pattern: companion CSS for animations & responsive
+   ============================================================ */
+
+/* ---- Keyframe Animations ---- */
+
+@keyframes heroGlow {
+  0%, 100% {
+    box-shadow: 0 0 20px rgba(0, 212, 255, 0.15),
+                0 0 40px rgba(0, 212, 255, 0.05);
+  }
+  50% {
+    box-shadow: 0 0 30px rgba(0, 212, 255, 0.3),
+                0 0 60px rgba(0, 212, 255, 0.1);
+  }
+}
+
+@keyframes gradientShift {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+@keyframes cardFloat {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -200% center;
+  }
+  100% {
+    background-position: 200% center;
+  }
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes pulseGlow {
+  0%, 100% {
+    text-shadow: 0 0 10px rgba(0, 212, 255, 0.4),
+                 0 0 20px rgba(0, 212, 255, 0.2);
+  }
+  50% {
+    text-shadow: 0 0 20px rgba(0, 212, 255, 0.6),
+                 0 0 40px rgba(0, 212, 255, 0.3);
+  }
+}
+
+/* ---- HomePage Container ---- */
+
+.cipher-homepage {
+  width: 100%;
+  min-height: 100%;
+  animation: fadeInUp 0.5s ease-out;
+}
+
+/* ---- Hero Section ---- */
+
+.cipher-hero-section {
+  position: relative;
+  border: 1px solid #1a2a3a;
+  border-radius: 16px;
+  padding: 48px 32px;
+  text-align: center;
+  background: linear-gradient(135deg, #0d1117 0%, #1a1a2e 50%, #0d1117 100%);
+  background-size: 200% 200%;
+  animation: heroGlow 4s ease-in-out infinite, gradientShift 8s ease infinite;
+  overflow: hidden;
+}
+
+.cipher-hero-section::before {
+  content: '';
+  position: absolute;
+  top: -1px;
+  left: -1px;
+  right: -1px;
+  bottom: -1px;
+  border-radius: 16px;
+  background: linear-gradient(135deg, rgba(0, 212, 255, 0.2), transparent 40%, transparent 60%, rgba(0, 212, 255, 0.2));
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0.5;
+}
+
+.cipher-hero-content {
+  position: relative;
+  z-index: 1;
+}
+
+.cipher-hero-title {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 3rem;
+  font-weight: 900;
+  letter-spacing: 6px;
+  margin: 0 0 8px 0;
+  background: linear-gradient(135deg, #00d4ff 0%, #66e5ff 40%, #00d4ff 70%, #0099cc 100%);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: shimmer 4s linear infinite, pulseGlow 3s ease-in-out infinite;
+}
+
+.cipher-hero-subtitle {
+  font-family: 'Rajdhani', sans-serif;
+  font-size: 1.35rem;
+  font-weight: 600;
+  color: #00d4ff;
+  margin: 0 0 16px 0;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.cipher-hero-description {
+  font-family: 'Rajdhani', sans-serif;
+  font-size: 1.05rem;
+  color: #a0a0b0;
+  max-width: 640px;
+  margin: 0 auto;
+  line-height: 1.6;
+}
+
+/* ---- Feature Grid ---- */
+
+.cipher-feature-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+  margin-top: 32px;
+}
+
+.cipher-feature-grid .cipher-feature-card {
+  animation: fadeInUp 0.4s ease-out backwards;
+}
+
+.cipher-feature-grid .cipher-feature-card:nth-child(1)  { animation-delay: 0.05s; }
+.cipher-feature-grid .cipher-feature-card:nth-child(2)  { animation-delay: 0.1s; }
+.cipher-feature-grid .cipher-feature-card:nth-child(3)  { animation-delay: 0.15s; }
+.cipher-feature-grid .cipher-feature-card:nth-child(4)  { animation-delay: 0.2s; }
+.cipher-feature-grid .cipher-feature-card:nth-child(5)  { animation-delay: 0.25s; }
+.cipher-feature-grid .cipher-feature-card:nth-child(6)  { animation-delay: 0.3s; }
+.cipher-feature-grid .cipher-feature-card:nth-child(7)  { animation-delay: 0.35s; }
+.cipher-feature-grid .cipher-feature-card:nth-child(8)  { animation-delay: 0.4s; }
+.cipher-feature-grid .cipher-feature-card:nth-child(9)  { animation-delay: 0.45s; }
+.cipher-feature-grid .cipher-feature-card:nth-child(10) { animation-delay: 0.5s; }
+.cipher-feature-grid .cipher-feature-card:nth-child(11) { animation-delay: 0.55s; }
+.cipher-feature-grid .cipher-feature-card:nth-child(12) { animation-delay: 0.6s; }
+
+/* ---- Quick Stats ---- */
+
+.cipher-quick-stats {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 32px;
+}
+
+.cipher-stat-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 20px;
+  background: linear-gradient(135deg, rgba(0, 212, 255, 0.08) 0%, rgba(0, 212, 255, 0.03) 100%);
+  border: 1px solid rgba(0, 212, 255, 0.2);
+  border-radius: 9999px;
+  font-family: 'Rajdhani', sans-serif;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #00d4ff;
+  letter-spacing: 0.5px;
+  transition: all 0.25s ease;
+  cursor: default;
+  user-select: none;
+}
+
+.cipher-stat-badge:hover {
+  background: linear-gradient(135deg, rgba(0, 212, 255, 0.15) 0%, rgba(0, 212, 255, 0.06) 100%);
+  border-color: rgba(0, 212, 255, 0.4);
+  box-shadow: 0 0 12px rgba(0, 212, 255, 0.15);
+}
+
+.cipher-stat-badge-icon {
+  font-size: 1rem;
+  line-height: 1;
+}
+
+/* ---- Section Title ---- */
+
+.cipher-section-title {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #e0e0e0;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  margin: 40px 0 20px 0;
+  padding-bottom: 10px;
+  border-bottom: 1px solid #1a2a3a;
+}
+
+.cipher-section-title .accent {
+  color: #00d4ff;
+}
+
+/* ---- Feature Card (companion hover class) ---- */
+
+.cipher-feature-card:hover {
+  animation: cardFloat 1.5s ease-in-out infinite;
+}
+
+/* ---- Responsive Breakpoints (mobile-first) ---- */
+
+/* Tablet: 768px+ -> 2 columns */
+@media (min-width: 768px) {
+  .cipher-feature-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+  }
+
+  .cipher-hero-section {
+    padding: 56px 40px;
+  }
+
+  .cipher-hero-title {
+    font-size: 3.25rem;
+    letter-spacing: 8px;
+  }
+
+  .cipher-hero-subtitle {
+    font-size: 1.45rem;
+  }
+
+  .cipher-quick-stats {
+    gap: 16px;
+  }
+
+  .cipher-stat-badge {
+    padding: 12px 24px;
+    font-size: 0.95rem;
+  }
+}
+
+/* Desktop: 992px+ -> 3 columns */
+@media (min-width: 992px) {
+  .cipher-feature-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .cipher-hero-title {
+    font-size: 3.5rem;
+  }
+}
+
+/* Large: 1200px+ -> 4 columns */
+@media (min-width: 1200px) {
+  .cipher-feature-grid {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 24px;
+  }
+
+  .cipher-hero-section {
+    padding: 64px 48px;
+  }
+
+  .cipher-hero-title {
+    font-size: 3.75rem;
+    letter-spacing: 10px;
+  }
+
+  .cipher-hero-subtitle {
+    font-size: 1.5rem;
+    letter-spacing: 3px;
+  }
+
+  .cipher-hero-description {
+    font-size: 1.1rem;
+  }
+}

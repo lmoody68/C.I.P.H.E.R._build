@@ -1,0 +1,693 @@
+/* ============================================================
+   C.I.P.H.E.R. v3.0 — OJT Agent Styles
+   N.O.R.M.A. Pattern: companion CSS for animations & responsive
+   Agent H1 — OJT AI Agent Module
+   ============================================================ */
+
+/* ---- Keyframe Animations ---- */
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slideInRight {
+  from {
+    opacity: 0;
+    transform: translateX(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes slideInLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+    max-height: 0;
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+    max-height: 500px;
+  }
+}
+
+@keyframes cyanPulse {
+  0%, 100% {
+    box-shadow: 0 0 10px rgba(0, 212, 255, 0.2),
+                0 0 20px rgba(0, 212, 255, 0.05);
+  }
+  50% {
+    box-shadow: 0 0 20px rgba(0, 212, 255, 0.4),
+                0 0 40px rgba(0, 212, 255, 0.1);
+  }
+}
+
+@keyframes cyanGlow {
+  0%, 100% {
+    text-shadow: 0 0 10px rgba(0, 212, 255, 0.3);
+  }
+  50% {
+    text-shadow: 0 0 20px rgba(0, 212, 255, 0.6),
+                 0 0 40px rgba(0, 212, 255, 0.2);
+  }
+}
+
+@keyframes successPulse {
+  0%, 100% {
+    box-shadow: 0 0 8px rgba(0, 255, 136, 0.2);
+  }
+  50% {
+    box-shadow: 0 0 16px rgba(0, 255, 136, 0.4);
+  }
+}
+
+@keyframes scoreReveal {
+  0% {
+    opacity: 0;
+    transform: scale(0.3);
+  }
+  60% {
+    transform: scale(1.1);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes hintReveal {
+  from {
+    opacity: 0;
+    transform: translateX(-15px);
+    max-height: 0;
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+    max-height: 200px;
+  }
+}
+
+@keyframes quizOptionIn {
+  from {
+    opacity: 0;
+    transform: translateX(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes correctFlash {
+  0% { background-color: rgba(0, 255, 136, 0.0); }
+  30% { background-color: rgba(0, 255, 136, 0.2); }
+  100% { background-color: rgba(0, 255, 136, 0.08); }
+}
+
+@keyframes wrongShake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-4px); }
+  40% { transform: translateX(4px); }
+  60% { transform: translateX(-3px); }
+  80% { transform: translateX(3px); }
+}
+
+@keyframes timelineDot {
+  from {
+    opacity: 0;
+    transform: scale(0);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes timelineLine {
+  from {
+    height: 0;
+  }
+  to {
+    height: 100%;
+  }
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes progressFill {
+  from { width: 0; }
+}
+
+@keyframes badgePopIn {
+  0% {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+  70% {
+    transform: scale(1.08);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* ---- Main Container ---- */
+
+.ojt-agent-container {
+  animation: fadeInUp 0.4s ease-out;
+}
+
+/* ---- Sub-Tab Bar ---- */
+
+.ojt-subtab-bar {
+  animation: fadeIn 0.5s ease-out;
+}
+
+.ojt-subtab {
+  transition: all 0.15s ease;
+  position: relative;
+}
+
+.ojt-subtab:hover {
+  color: #00d4ff !important;
+  background: rgba(0, 212, 255, 0.08) !important;
+}
+
+.ojt-subtab--active {
+  animation: cyanPulse 3s ease-in-out infinite;
+}
+
+/* ---- Domain Bar ---- */
+
+.ojt-domain-bar {
+  animation: fadeIn 0.3s ease-out;
+}
+
+/* ---- Content Area ---- */
+
+.ojt-content-area {
+  animation: fadeInUp 0.35s ease-out;
+}
+
+/* ---- Ask View ---- */
+
+.ojt-ask-view {
+  animation: fadeInUp 0.3s ease-out;
+}
+
+.ojt-ask-results {
+  animation: slideInRight 0.4s ease-out;
+}
+
+.ojt-followup-btn {
+  transition: all 0.15s ease;
+}
+
+.ojt-followup-btn:hover {
+  border-color: #00d4ff !important;
+  background: rgba(0, 212, 255, 0.06) !important;
+  transform: translateX(4px);
+}
+
+.ojt-concept-badge {
+  transition: all 0.15s ease;
+}
+
+.ojt-concept-badge:hover {
+  background: rgba(0, 212, 255, 0.2) !important;
+  border-color: rgba(0, 212, 255, 0.5) !important;
+  transform: translateY(-1px);
+}
+
+/* ---- Concepts View ---- */
+
+.ojt-concepts-view {
+  animation: fadeInUp 0.3s ease-out;
+}
+
+.ojt-concept-explanation {
+  animation: slideInRight 0.4s ease-out;
+}
+
+.ojt-explanation-box {
+  transition: box-shadow 0.25s ease;
+}
+
+.ojt-explanation-box:hover {
+  box-shadow: 0 4px 20px rgba(0, 212, 255, 0.08);
+}
+
+.ojt-analogy-card {
+  transition: all 0.25s ease;
+}
+
+.ojt-analogy-card:hover {
+  border-color: rgba(0, 212, 255, 0.4) !important;
+}
+
+.ojt-deeper-topic {
+  transition: all 0.15s ease;
+}
+
+.ojt-deeper-topic:hover {
+  border-color: #00d4ff !important;
+  color: #00d4ff !important;
+  transform: translateX(3px);
+}
+
+/* ---- Scenarios View ---- */
+
+.ojt-scenarios-view {
+  animation: fadeInUp 0.3s ease-out;
+}
+
+.ojt-scenario {
+  animation: slideInRight 0.4s ease-out;
+}
+
+.ojt-scenario-header {
+  transition: box-shadow 0.25s ease;
+}
+
+.ojt-scenario-header:hover {
+  box-shadow: 0 4px 16px rgba(255, 170, 0, 0.1);
+}
+
+.ojt-scenario-step {
+  transition: all 0.25s ease;
+}
+
+.ojt-scenario-step:hover {
+  transform: translateX(3px);
+}
+
+.ojt-step-detail {
+  animation: slideDown 0.3s ease-out;
+}
+
+.ojt-hint-card {
+  animation: hintReveal 0.35s ease-out;
+}
+
+.ojt-reveal-hint-btn {
+  transition: all 0.15s ease;
+}
+
+.ojt-reveal-hint-btn:hover:not(:disabled) {
+  background: rgba(0, 212, 255, 0.1) !important;
+  transform: translateY(-1px);
+}
+
+.ojt-generate-btn {
+  transition: all 0.15s ease;
+}
+
+.ojt-generate-btn:hover:not(:disabled) {
+  box-shadow: 0 0 15px rgba(0, 212, 255, 0.3);
+  transform: translateY(-1px);
+}
+
+/* ---- Helpdesk Simulator ---- */
+
+.ojt-helpdesk-simulator {
+  animation: fadeInUp 0.3s ease-out;
+}
+
+.ojt-ticket-display {
+  animation: slideInRight 0.4s ease-out;
+}
+
+.ojt-ticket-evaluation {
+  animation: fadeInUp 0.5s ease-out;
+}
+
+/* ---- Learning Path ---- */
+
+.ojt-learning-path {
+  animation: fadeInUp 0.3s ease-out;
+}
+
+.ojt-timeline {
+  animation: fadeIn 0.5s ease-out;
+}
+
+.ojt-timeline-line {
+  animation: timelineLine 0.8s ease-out;
+}
+
+.ojt-milestone-card {
+  transition: all 0.25s ease;
+}
+
+.ojt-milestone-card:hover {
+  border-color: rgba(0, 212, 255, 0.4) !important;
+  transform: translateX(4px);
+  box-shadow: 0 4px 16px rgba(0, 212, 255, 0.08);
+}
+
+.ojt-milestone-dot {
+  animation: timelineDot 0.4s ease-out backwards;
+}
+
+/* Stagger milestone entrance */
+.ojt-timeline .ojt-milestone-card:nth-child(2) { animation: fadeInUp 0.35s ease-out 0.00s backwards; }
+.ojt-timeline .ojt-milestone-card:nth-child(3) { animation: fadeInUp 0.35s ease-out 0.08s backwards; }
+.ojt-timeline .ojt-milestone-card:nth-child(4) { animation: fadeInUp 0.35s ease-out 0.16s backwards; }
+.ojt-timeline .ojt-milestone-card:nth-child(5) { animation: fadeInUp 0.35s ease-out 0.24s backwards; }
+.ojt-timeline .ojt-milestone-card:nth-child(6) { animation: fadeInUp 0.35s ease-out 0.32s backwards; }
+.ojt-timeline .ojt-milestone-card:nth-child(7) { animation: fadeInUp 0.35s ease-out 0.40s backwards; }
+.ojt-timeline .ojt-milestone-card:nth-child(8) { animation: fadeInUp 0.35s ease-out 0.48s backwards; }
+.ojt-timeline .ojt-milestone-card:nth-child(9) { animation: fadeInUp 0.35s ease-out 0.56s backwards; }
+.ojt-timeline .ojt-milestone-card:nth-child(10) { animation: fadeInUp 0.35s ease-out 0.64s backwards; }
+
+.ojt-resource-item {
+  transition: all 0.15s ease;
+}
+
+.ojt-resource-item:hover {
+  border-color: rgba(0, 212, 255, 0.3) !important;
+  background: #1e2a3a !important;
+}
+
+.ojt-cert-badge {
+  animation: badgePopIn 0.4s ease-out backwards;
+  transition: all 0.2s ease;
+}
+
+.ojt-cert-badge:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 255, 136, 0.15);
+}
+
+/* Stagger cert badges */
+.ojt-cert-badge:nth-child(1) { animation-delay: 0.0s; }
+.ojt-cert-badge:nth-child(2) { animation-delay: 0.08s; }
+.ojt-cert-badge:nth-child(3) { animation-delay: 0.16s; }
+.ojt-cert-badge:nth-child(4) { animation-delay: 0.24s; }
+.ojt-cert-badge:nth-child(5) { animation-delay: 0.32s; }
+
+/* ---- Knowledge Check / Quiz ---- */
+
+.ojt-knowledge-check {
+  animation: fadeInUp 0.3s ease-out;
+}
+
+.ojt-quiz-question-card {
+  animation: fadeInUp 0.4s ease-out;
+}
+
+.ojt-quiz-options .ojt-quiz-option {
+  transition: all 0.15s ease;
+}
+
+/* Stagger quiz options entrance */
+.ojt-quiz-options .ojt-quiz-option:nth-child(1) { animation: quizOptionIn 0.25s ease-out 0.00s backwards; }
+.ojt-quiz-options .ojt-quiz-option:nth-child(2) { animation: quizOptionIn 0.25s ease-out 0.06s backwards; }
+.ojt-quiz-options .ojt-quiz-option:nth-child(3) { animation: quizOptionIn 0.25s ease-out 0.12s backwards; }
+.ojt-quiz-options .ojt-quiz-option:nth-child(4) { animation: quizOptionIn 0.25s ease-out 0.18s backwards; }
+
+.ojt-quiz-option:hover {
+  transform: translateX(3px);
+}
+
+.ojt-quiz-option--correct {
+  animation: correctFlash 0.5s ease-out forwards !important;
+}
+
+.ojt-quiz-option--wrong {
+  animation: wrongShake 0.4s ease-out !important;
+}
+
+.ojt-quiz-explanation {
+  animation: slideDown 0.3s ease-out;
+}
+
+.ojt-quiz-final-score {
+  animation: fadeInUp 0.5s ease-out;
+}
+
+.ojt-quiz-final-score p:first-of-type {
+  animation: scoreReveal 0.6s ease-out;
+}
+
+.ojt-quiz-review-item {
+  transition: all 0.15s ease;
+}
+
+.ojt-quiz-review-item:hover {
+  transform: translateX(3px);
+}
+
+/* Stagger review items */
+.ojt-quiz-final-score .ojt-quiz-review-item:nth-child(1) { animation: fadeInUp 0.25s ease-out 0.00s backwards; }
+.ojt-quiz-final-score .ojt-quiz-review-item:nth-child(2) { animation: fadeInUp 0.25s ease-out 0.04s backwards; }
+.ojt-quiz-final-score .ojt-quiz-review-item:nth-child(3) { animation: fadeInUp 0.25s ease-out 0.08s backwards; }
+.ojt-quiz-final-score .ojt-quiz-review-item:nth-child(4) { animation: fadeInUp 0.25s ease-out 0.12s backwards; }
+.ojt-quiz-final-score .ojt-quiz-review-item:nth-child(5) { animation: fadeInUp 0.25s ease-out 0.16s backwards; }
+.ojt-quiz-final-score .ojt-quiz-review-item:nth-child(6) { animation: fadeInUp 0.25s ease-out 0.20s backwards; }
+.ojt-quiz-final-score .ojt-quiz-review-item:nth-child(7) { animation: fadeInUp 0.25s ease-out 0.24s backwards; }
+.ojt-quiz-final-score .ojt-quiz-review-item:nth-child(8) { animation: fadeInUp 0.25s ease-out 0.28s backwards; }
+.ojt-quiz-final-score .ojt-quiz-review-item:nth-child(9) { animation: fadeInUp 0.25s ease-out 0.32s backwards; }
+.ojt-quiz-final-score .ojt-quiz-review-item:nth-child(10) { animation: fadeInUp 0.25s ease-out 0.36s backwards; }
+
+/* ---- Domain Selector Grid ---- */
+
+.ojt-domain-selector {
+  animation: fadeIn 0.4s ease-out;
+}
+
+.ojt-domain-grid {
+  animation: fadeIn 0.5s ease-out;
+}
+
+.ojt-domain-card {
+  transition: all 0.25s ease;
+}
+
+.ojt-domain-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 4px 16px rgba(0, 212, 255, 0.12);
+  border-color: rgba(0, 212, 255, 0.4) !important;
+}
+
+.ojt-domain-card--selected {
+  animation: cyanPulse 2.5s ease-in-out infinite;
+}
+
+.ojt-domain-card--selected:hover {
+  transform: translateY(-2px);
+}
+
+/* Stagger domain card entrance */
+.ojt-domain-grid .ojt-domain-card:nth-child(1) { animation: fadeInUp 0.3s ease-out 0.00s backwards; }
+.ojt-domain-grid .ojt-domain-card:nth-child(2) { animation: fadeInUp 0.3s ease-out 0.03s backwards; }
+.ojt-domain-grid .ojt-domain-card:nth-child(3) { animation: fadeInUp 0.3s ease-out 0.06s backwards; }
+.ojt-domain-grid .ojt-domain-card:nth-child(4) { animation: fadeInUp 0.3s ease-out 0.09s backwards; }
+.ojt-domain-grid .ojt-domain-card:nth-child(5) { animation: fadeInUp 0.3s ease-out 0.12s backwards; }
+.ojt-domain-grid .ojt-domain-card:nth-child(6) { animation: fadeInUp 0.3s ease-out 0.15s backwards; }
+.ojt-domain-grid .ojt-domain-card:nth-child(7) { animation: fadeInUp 0.3s ease-out 0.18s backwards; }
+.ojt-domain-grid .ojt-domain-card:nth-child(8) { animation: fadeInUp 0.3s ease-out 0.21s backwards; }
+.ojt-domain-grid .ojt-domain-card:nth-child(9) { animation: fadeInUp 0.3s ease-out 0.24s backwards; }
+.ojt-domain-grid .ojt-domain-card:nth-child(10) { animation: fadeInUp 0.3s ease-out 0.27s backwards; }
+
+/* ---- Expert Panel ---- */
+
+.ojt-expert-panel {
+  animation: slideInLeft 0.35s ease-out;
+}
+
+.ojt-model-card {
+  transition: all 0.2s ease;
+}
+
+.ojt-model-card:hover {
+  border-color: rgba(0, 212, 255, 0.3) !important;
+  background: #1e2a3a !important;
+}
+
+/* ---- Question Input ---- */
+
+.ojt-question-input {
+  animation: fadeIn 0.3s ease-out;
+}
+
+.ojt-textarea {
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.ojt-textarea:focus {
+  border-color: #00d4ff !important;
+  box-shadow: 0 0 0 2px rgba(0, 212, 255, 0.15),
+              inset 0 1px 3px rgba(0, 0, 0, 0.3);
+}
+
+.ojt-textarea::placeholder {
+  color: #4a4a5a;
+  font-style: italic;
+}
+
+.ojt-input {
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.ojt-input:focus {
+  border-color: #00d4ff !important;
+  box-shadow: 0 0 0 2px rgba(0, 212, 255, 0.15);
+}
+
+.ojt-input::placeholder {
+  color: #4a4a5a;
+  font-style: italic;
+}
+
+.ojt-select {
+  transition: border-color 0.15s ease;
+}
+
+.ojt-select:focus {
+  border-color: #00d4ff !important;
+}
+
+.ojt-select option {
+  background: #0d1117;
+  color: #e0e0e0;
+}
+
+/* ---- Responsive: Mobile ---- */
+
+@media (max-width: 575px) {
+  .ojt-domain-grid {
+    grid-template-columns: repeat(2, 1fr) !important;
+    gap: 6px !important;
+  }
+
+  .ojt-subtab-bar {
+    gap: 3px !important;
+    padding: 3px !important;
+  }
+
+  .ojt-quiz-final-score {
+    padding: 20px 14px !important;
+  }
+
+  .ojt-expert-models {
+    grid-template-columns: 1fr !important;
+  }
+
+  .ojt-domain-bar {
+    flex-direction: column !important;
+    align-items: flex-start !important;
+  }
+}
+
+/* Very small screens: single column domains */
+@media (max-width: 359px) {
+  .ojt-domain-grid {
+    grid-template-columns: 1fr !important;
+  }
+}
+
+/* ---- Responsive: Tablet ---- */
+
+@media (min-width: 576px) and (max-width: 991px) {
+  .ojt-domain-grid {
+    grid-template-columns: repeat(3, 1fr) !important;
+    gap: 10px !important;
+  }
+}
+
+/* ---- Responsive: Desktop ---- */
+
+@media (min-width: 992px) {
+  .ojt-domain-grid {
+    grid-template-columns: repeat(4, 1fr) !important;
+    gap: 12px !important;
+  }
+
+  .ojt-quiz-question-card {
+    padding: 32px 28px;
+  }
+}
+
+/* ---- Responsive: Large Desktop ---- */
+
+@media (min-width: 1200px) {
+  .ojt-domain-grid {
+    grid-template-columns: repeat(5, 1fr) !important;
+    gap: 14px !important;
+  }
+}
+
+/* ---- Scrollbar Styling ---- */
+
+.ojt-textarea::-webkit-scrollbar,
+.ojt-agent-container ::-webkit-scrollbar {
+  width: 6px;
+}
+
+.ojt-textarea::-webkit-scrollbar-track,
+.ojt-agent-container ::-webkit-scrollbar-track {
+  background: #0d1117;
+  border-radius: 3px;
+}
+
+.ojt-textarea::-webkit-scrollbar-thumb,
+.ojt-agent-container ::-webkit-scrollbar-thumb {
+  background: #1a2a3a;
+  border-radius: 3px;
+}
+
+.ojt-textarea::-webkit-scrollbar-thumb:hover,
+.ojt-agent-container ::-webkit-scrollbar-thumb:hover {
+  background: #2a3a4a;
+}
+
+/* ---- Print Styles ---- */
+
+@media print {
+  .ojt-subtab-bar,
+  .ojt-domain-bar,
+  .ojt-agent-container button {
+    display: none !important;
+  }
+
+  .ojt-agent-container {
+    animation: none !important;
+  }
+
+  .ojt-agent-container * {
+    animation: none !important;
+    transition: none !important;
+  }
+}

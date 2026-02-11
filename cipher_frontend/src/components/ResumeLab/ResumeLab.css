@@ -1,0 +1,422 @@
+/* ============================================================
+   C.I.P.H.E.R. v3.0 -- Resume Lab Styles
+   N.O.R.M.A. Pattern: companion CSS for animations & responsive
+   ============================================================ */
+
+/* ---- Keyframe Animations ---- */
+
+@keyframes resumeLabFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes resumeResultsSlideIn {
+  from {
+    opacity: 0;
+    transform: translateX(-16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes scoreCountUp {
+  from {
+    opacity: 0;
+    transform: scale(0.7);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes scorePulse {
+  0%, 100% {
+    text-shadow: 0 0 20px currentColor;
+  }
+  50% {
+    text-shadow: 0 0 40px currentColor,
+                 0 0 60px currentColor;
+  }
+}
+
+@keyframes badgePopIn {
+  from {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes suggestionSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes copyFlash {
+  0% {
+    box-shadow: 0 0 0 0 rgba(0, 212, 255, 0.4);
+  }
+  70% {
+    box-shadow: 0 0 0 8px rgba(0, 212, 255, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(0, 212, 255, 0);
+  }
+}
+
+/* ---- Resume Lab Container ---- */
+
+.resume-lab {
+  width: 100%;
+  min-height: 100%;
+  animation: resumeLabFadeIn 0.5s ease-out;
+}
+
+/* ---- Sub-Tab Bar ---- */
+
+.resume-lab__tab-bar {
+  scrollbar-width: thin;
+  scrollbar-color: #1a2a3a transparent;
+}
+
+.resume-lab__tab:hover {
+  color: #00d4ff !important;
+  border-color: rgba(0, 212, 255, 0.4) !important;
+  background: linear-gradient(135deg, rgba(0, 212, 255, 0.1), transparent) !important;
+}
+
+.resume-lab__tab:active {
+  transform: scale(0.97);
+}
+
+.resume-lab__tab:focus-visible {
+  outline: 2px solid #00d4ff;
+  outline-offset: 2px;
+}
+
+/* ---- Textarea Styling ---- */
+
+.resume-lab__textarea {
+  scrollbar-width: thin;
+  scrollbar-color: #1a2a3a #0d1117;
+}
+
+.resume-lab__textarea:focus {
+  border-color: #00d4ff !important;
+  box-shadow: 0 0 0 1px rgba(0, 212, 255, 0.3),
+              inset 0 1px 3px rgba(0, 0, 0, 0.3);
+}
+
+.resume-lab__textarea::placeholder {
+  color: #6a6a7a;
+  font-style: italic;
+}
+
+.resume-lab__textarea::-webkit-scrollbar {
+  width: 6px;
+}
+
+.resume-lab__textarea::-webkit-scrollbar-track {
+  background: #0d1117;
+  border-radius: 3px;
+}
+
+.resume-lab__textarea::-webkit-scrollbar-thumb {
+  background: #1a2a3a;
+  border-radius: 3px;
+}
+
+.resume-lab__textarea::-webkit-scrollbar-thumb:hover {
+  background: #2a3a4a;
+}
+
+/* ---- Role Input ---- */
+
+.resume-lab__role-input:focus {
+  border-color: #00d4ff !important;
+  box-shadow: 0 0 0 1px rgba(0, 212, 255, 0.3);
+}
+
+.resume-lab__role-input::placeholder {
+  color: #6a6a7a;
+  font-style: italic;
+}
+
+/* ---- Score Visualization ---- */
+
+.resume-results__score-display {
+  animation: scoreCountUp 0.6s ease-out;
+}
+
+.resume-results__score-display span:first-child {
+  animation: scorePulse 3s ease-in-out infinite;
+}
+
+/* ---- Skills Badge Grid ---- */
+
+.resume-results__skills-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.resume-results__skills-grid span {
+  animation: badgePopIn 0.3s ease-out backwards;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.resume-results__skills-grid span:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 2px 8px rgba(0, 255, 136, 0.2);
+}
+
+/* ---- Suggestion Cards ---- */
+
+.resume-results__suggestion-card {
+  transition: transform 0.25s ease, border-color 0.25s ease !important;
+}
+
+.resume-results__suggestion-card:hover {
+  transform: translateX(4px);
+  border-color: rgba(0, 212, 255, 0.4) !important;
+}
+
+/* ---- Bullet Rewriter Cards ---- */
+
+.bullet-rewriter__version-card {
+  transition: transform 0.25s ease, box-shadow 0.25s ease !important;
+}
+
+.bullet-rewriter__version-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 16px rgba(0, 212, 255, 0.12) !important;
+}
+
+/* ---- Copy Button Hover ---- */
+
+.bullet-rewriter__copy-btn {
+  transition: all 0.15s ease !important;
+}
+
+.bullet-rewriter__copy-btn:hover {
+  background: rgba(0, 212, 255, 0.15) !important;
+  box-shadow: 0 0 12px rgba(0, 212, 255, 0.2);
+  transform: scale(1.05);
+}
+
+.bullet-rewriter__copy-btn:active {
+  animation: copyFlash 0.4s ease-out;
+  transform: scale(0.95);
+}
+
+/* ---- Resume Writer: Mode Selector ---- */
+
+.resume-writer__mode-selector {
+  display: flex;
+  flex-direction: row;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+/* ---- Resume Writer: Input Groups ---- */
+
+.resume-writer__input-group {
+  margin-bottom: 16px;
+}
+
+/* ---- Resume Preview: Section Cards ---- */
+
+.resume-preview__section {
+  border-left: 2px solid rgba(0, 212, 255, 0.25);
+  padding-left: 16px;
+}
+
+/* ---- Resume Preview: Compare Split View ---- */
+
+.resume-preview__compare {
+  display: flex;
+  flex-direction: row;
+  gap: 24px;
+}
+
+@media (max-width: 768px) {
+  .resume-preview__compare {
+    flex-direction: column;
+    gap: 16px;
+  }
+}
+
+/* ---- Resume Preview: Copy/Download Buttons ---- */
+
+.resume-preview__copy-btn {
+  transition: all 0.15s ease !important;
+}
+
+.resume-preview__copy-btn:hover {
+  background: rgba(0, 212, 255, 0.15) !important;
+  box-shadow: 0 0 12px rgba(0, 212, 255, 0.2);
+  transform: scale(1.05);
+}
+
+.resume-preview__copy-btn:active {
+  animation: copyFlash 0.4s ease-out;
+  transform: scale(0.95);
+}
+
+/* ---- Resume Preview: Skill Badges ---- */
+
+.resume-preview__skill-badge {
+  display: inline-block;
+  padding: 4px 14px;
+  font-size: 0.75rem;
+  font-family: 'Share Tech Mono', monospace;
+  color: #00d4ff;
+  background: rgba(0, 212, 255, 0.1);
+  border: 1px solid #00d4ff;
+  border-radius: 9999px;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.resume-preview__skill-badge:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 2px 8px rgba(0, 212, 255, 0.2);
+}
+
+/* ---- Resume Preview: Improvement Row ---- */
+
+.resume-preview__improvement {
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+/* ---- Resume Writer: Generate Loading Shimmer ---- */
+
+@keyframes resumeGenerate {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.resume-writer__shimmer {
+  background: linear-gradient(
+    90deg,
+    rgba(0, 212, 255, 0.05) 25%,
+    rgba(0, 212, 255, 0.15) 50%,
+    rgba(0, 212, 255, 0.05) 75%
+  );
+  background-size: 200% 100%;
+  animation: resumeGenerate 1.5s ease-in-out infinite;
+  border-radius: 8px;
+}
+
+/* ---- Role Selector ---- */
+
+.role-selector__select option {
+  background: #0d1117;
+  color: #e0e0e0;
+}
+
+.role-selector__select optgroup {
+  background: #0a0a0f;
+  color: #00d4ff;
+  font-weight: 700;
+}
+
+/* ---- Responsive: Mobile-First ---- */
+
+/* Small screens: full-width stacking */
+@media (max-width: 576px) {
+  .resume-lab__tab-bar {
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .resume-lab__tab-bar button {
+    width: 100%;
+    text-align: center;
+    border-radius: 4px !important;
+  }
+
+  .resume-results__skills-grid {
+    justify-content: center;
+  }
+
+  .bullet-rewriter__results {
+    gap: 12px !important;
+  }
+
+  .resume-writer__mode-selector {
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .resume-writer__mode-selector button {
+    width: 100%;
+    text-align: center;
+  }
+
+  .resume-preview__section {
+    padding-left: 10px;
+  }
+}
+
+/* Tablet: 768px+ */
+@media (min-width: 768px) {
+  .resume-lab__tab-bar {
+    gap: 12px;
+  }
+
+  .resume-results__skills-grid {
+    gap: 10px;
+  }
+
+  .bullet-rewriter__results {
+    gap: 16px;
+  }
+}
+
+/* Desktop: 992px+ */
+@media (min-width: 992px) {
+  .resume-results__skills-grid span {
+    font-size: 0.875rem;
+    padding: 6px 16px;
+  }
+
+  .bullet-rewriter__results {
+    gap: 20px;
+  }
+}
+
+/* Large: 1200px+ */
+@media (min-width: 1200px) {
+  .resume-lab__tab-bar {
+    gap: 16px;
+  }
+
+  .resume-results__skills-grid {
+    gap: 12px;
+  }
+}

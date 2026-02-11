@@ -1,0 +1,334 @@
+/* ============================================================
+   C.I.P.H.E.R. v3.0 — Help Desk Simulator Styles
+   Companion CSS for inline CSS-in-JS components (N.O.R.M.A.)
+   ============================================================ */
+
+/* -----------------------------------------------
+   KEYFRAMES
+   ----------------------------------------------- */
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+@keyframes helpdesk-fade-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes helpdesk-pulse-glow {
+  0%, 100% { box-shadow: 0 0 8px rgba(0, 212, 255, 0.15); }
+  50%      { box-shadow: 0 0 18px rgba(0, 212, 255, 0.35); }
+}
+
+@keyframes helpdesk-score-pop {
+  0%   { transform: scale(0.8); opacity: 0; }
+  60%  { transform: scale(1.05); }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+/* -----------------------------------------------
+   MAIN SIMULATOR CONTAINER
+   ----------------------------------------------- */
+.helpdesk-simulator {
+  animation: helpdesk-fade-in 0.4s ease;
+}
+
+.helpdesk-error {
+  animation: helpdesk-fade-in 0.3s ease;
+}
+
+/* -----------------------------------------------
+   SETUP PHASE
+   ----------------------------------------------- */
+.helpdesk-setup {
+  animation: helpdesk-fade-in 0.35s ease;
+}
+
+.helpdesk-domain-card {
+  user-select: none;
+}
+
+.helpdesk-domain-card:hover {
+  background: #1e2a3a !important;
+  border-color: #00d4ff !important;
+  color: #00d4ff !important;
+  box-shadow: 0 0 12px rgba(0, 212, 255, 0.15);
+  transform: translateY(-1px);
+}
+
+.helpdesk-difficulty-card {
+  user-select: none;
+}
+
+.helpdesk-difficulty-card:hover {
+  background: #1e2a3a !important;
+  border-color: #2a3a4a !important;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+}
+
+/* -----------------------------------------------
+   TICKET QUEUE
+   ----------------------------------------------- */
+.ticket-queue {
+  animation: helpdesk-fade-in 0.35s ease;
+}
+
+.ticket-queue__list {
+  scrollbar-width: thin;
+  scrollbar-color: #1a2a3a #0d1117;
+}
+
+.ticket-queue__list::-webkit-scrollbar {
+  width: 6px;
+}
+
+.ticket-queue__list::-webkit-scrollbar-track {
+  background: #0d1117;
+}
+
+.ticket-queue__list::-webkit-scrollbar-thumb {
+  background: #1a2a3a;
+  border-radius: 3px;
+}
+
+.ticket-queue__list::-webkit-scrollbar-thumb:hover {
+  background: #2a3a4a;
+}
+
+.ticket-queue__item {
+  user-select: none;
+}
+
+.ticket-queue__item:hover {
+  background: #161b22 !important;
+}
+
+.ticket-queue__item--selected {
+  background: #1e2a3a !important;
+}
+
+.ticket-queue__empty {
+  animation: helpdesk-fade-in 0.4s ease;
+}
+
+/* Priority badge colors — matching URGENCY_LEVELS */
+.ticket-queue__priority-badge {
+  white-space: nowrap;
+}
+
+/* Priority-specific glow on hover (low = green, medium = amber, high = orange, critical = red) */
+.ticket-queue__item:hover .ticket-queue__priority-badge[style*="color: rgb(0, 255, 136)"],
+.ticket-queue__item:hover .ticket-queue__priority-badge[style*="color: #00ff88"] {
+  box-shadow: 0 0 8px rgba(0, 255, 136, 0.3);
+}
+
+.ticket-queue__item:hover .ticket-queue__priority-badge[style*="color: rgb(255, 170, 0)"],
+.ticket-queue__item:hover .ticket-queue__priority-badge[style*="color: #ffaa00"] {
+  box-shadow: 0 0 8px rgba(255, 170, 0, 0.3);
+}
+
+.ticket-queue__item:hover .ticket-queue__priority-badge[style*="color: rgb(255, 102, 68)"],
+.ticket-queue__item:hover .ticket-queue__priority-badge[style*="color: #ff6644"] {
+  box-shadow: 0 0 8px rgba(255, 102, 68, 0.3);
+}
+
+.ticket-queue__item:hover .ticket-queue__priority-badge[style*="color: rgb(255, 68, 68)"],
+.ticket-queue__item:hover .ticket-queue__priority-badge[style*="color: #ff4444"] {
+  box-shadow: 0 0 8px rgba(255, 68, 68, 0.3);
+}
+
+/* -----------------------------------------------
+   TICKET DETAIL
+   ----------------------------------------------- */
+.ticket-detail {
+  animation: helpdesk-fade-in 0.35s ease;
+}
+
+.ticket-detail__header {
+  position: relative;
+}
+
+.ticket-detail__priority-badge {
+  animation: helpdesk-fade-in 0.3s ease;
+}
+
+.ticket-detail__description {
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+}
+
+.ticket-detail__user-info {
+  animation: helpdesk-fade-in 0.3s ease 0.1s both;
+}
+
+.ticket-detail__system-info {
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+}
+
+/* Textarea focus styling */
+.ticket-detail__textarea:focus {
+  border-color: #00d4ff !important;
+  box-shadow: 0 0 0 2px rgba(0, 212, 255, 0.15), inset 0 1px 3px rgba(0, 0, 0, 0.3);
+}
+
+.ticket-detail__textarea::placeholder {
+  color: #6a6a7a;
+  font-style: italic;
+}
+
+.ticket-detail__textarea:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* -----------------------------------------------
+   EVALUATION / SCORE DISPLAY
+   ----------------------------------------------- */
+.helpdesk-evaluation {
+  animation: helpdesk-fade-in 0.4s ease;
+}
+
+.helpdesk-evaluation__score {
+  animation: helpdesk-score-pop 0.5s ease;
+}
+
+/* -----------------------------------------------
+   DOCUMENTATION WRITER
+   ----------------------------------------------- */
+.documentation-writer {
+  animation: helpdesk-fade-in 0.35s ease;
+}
+
+.documentation-writer__section {
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.documentation-writer__section:focus-within {
+  border-color: #00d4ff !important;
+  box-shadow: 0 0 12px rgba(0, 212, 255, 0.1);
+}
+
+/* Documentation textarea focus */
+.documentation-writer__textarea:focus {
+  border-color: #00d4ff !important;
+  box-shadow: 0 0 0 2px rgba(0, 212, 255, 0.15), inset 0 1px 3px rgba(0, 0, 0, 0.3);
+}
+
+.documentation-writer__textarea::placeholder {
+  color: #6a6a7a;
+  font-style: italic;
+}
+
+.documentation-writer__results {
+  animation: helpdesk-fade-in 0.4s ease;
+}
+
+/* -----------------------------------------------
+   RESPONSIVE LAYOUT
+   ----------------------------------------------- */
+
+/* Tablets (768px and below) */
+@media (max-width: 768px) {
+  .helpdesk-active {
+    flex-direction: column !important;
+  }
+
+  .helpdesk-setup__domains {
+    grid-template-columns: 1fr !important;
+  }
+
+  .ticket-detail__user-info {
+    grid-template-columns: 1fr !important;
+  }
+
+  .documentation-writer__section {
+    padding: 16px !important;
+  }
+}
+
+/* Small mobile (576px and below) */
+@media (max-width: 576px) {
+  .helpdesk-simulator {
+    padding: 12px !important;
+  }
+
+  .ticket-queue__list {
+    max-height: 200px !important;
+  }
+
+  .ticket-detail__textarea {
+    min-height: 140px !important;
+  }
+
+  .helpdesk-evaluation__score {
+    padding: 20px !important;
+  }
+
+  .helpdesk-evaluation__score div:first-child {
+    font-size: 2.5rem !important;
+  }
+}
+
+/* Large screens (1200px+) */
+@media (min-width: 1200px) {
+  .helpdesk-active {
+    max-width: 1400px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .helpdesk-evaluation {
+    max-width: 900px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+}
+
+/* -----------------------------------------------
+   ACCESSIBILITY — REDUCED MOTION
+   ----------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  .helpdesk-simulator,
+  .helpdesk-setup,
+  .ticket-queue,
+  .ticket-queue__empty,
+  .ticket-detail,
+  .ticket-detail__priority-badge,
+  .ticket-detail__user-info,
+  .helpdesk-evaluation,
+  .helpdesk-evaluation__score,
+  .documentation-writer,
+  .documentation-writer__results {
+    animation: none !important;
+  }
+
+  .helpdesk-domain-card:hover,
+  .helpdesk-difficulty-card:hover,
+  .ticket-queue__item:hover {
+    transform: none !important;
+  }
+}
+
+/* -----------------------------------------------
+   PRINT STYLES
+   ----------------------------------------------- */
+@media print {
+  .helpdesk-simulator {
+    background: #fff !important;
+    color: #000 !important;
+    padding: 20px !important;
+  }
+
+  .ticket-detail__textarea,
+  .documentation-writer__textarea {
+    border: 1px solid #ccc !important;
+    background: #fff !important;
+    color: #000 !important;
+  }
+
+  .ticket-detail__response {
+    page-break-before: always;
+  }
+}

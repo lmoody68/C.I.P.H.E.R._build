@@ -1,0 +1,285 @@
+/* ============================================================
+   C.I.P.H.E.R. v3.0 — Resolution Engine Styles
+   N.O.R.M.A. companion .css (supplements inline CSS-in-JS)
+   ============================================================ */
+
+/* ---- Two-Panel Responsive Layout ---- */
+.resolution-engine__panels {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* ---- Input Field Focus Effects (Cyan Glow) ---- */
+.issue-input-form__textarea:focus,
+.issue-input-form__select:focus {
+  border-color: #00d4ff !important;
+  box-shadow: 0 0 12px rgba(0, 212, 255, 0.25), inset 0 1px 3px rgba(0, 0, 0, 0.3) !important;
+}
+
+.issue-input-form__textarea::placeholder {
+  color: #6a6a7a;
+  font-style: italic;
+}
+
+/* ---- Select dropdown option styles ---- */
+.issue-input-form__select option {
+  background: #0d1117;
+  color: #e0e0e0;
+  padding: 8px;
+}
+
+/* ---- Urgency Button Animations ---- */
+.issue-input-form__urgency-pill {
+  position: relative;
+  overflow: hidden;
+}
+
+.issue-input-form__urgency-pill::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.15);
+  transform: translate(-50%, -50%);
+  transition: width 0.4s ease, height 0.4s ease;
+}
+
+.issue-input-form__urgency-pill:hover::after {
+  width: 200%;
+  height: 200%;
+}
+
+.issue-input-form__urgency-pill:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+}
+
+.issue-input-form__urgency-pill:active {
+  transform: translateY(0);
+}
+
+/* ---- Submit Button Hover ---- */
+.issue-input-form__submit:not(:disabled):hover {
+  transform: translateY(-1px);
+  box-shadow: 0 0 20px rgba(0, 212, 255, 0.4) !important;
+  filter: brightness(1.1);
+}
+
+.issue-input-form__submit:not(:disabled):active {
+  transform: translateY(0);
+  box-shadow: 0 0 10px rgba(0, 212, 255, 0.3) !important;
+}
+
+/* ---- Timeline / Step Connector Styles ---- */
+.resolution-path__timeline {
+  position: relative;
+}
+
+.resolution-path__timeline::before {
+  content: '';
+  position: absolute;
+  left: 13px;
+  top: 18px;
+  bottom: 18px;
+  width: 2px;
+  background: linear-gradient(
+    to bottom,
+    #00d4ff,
+    rgba(0, 212, 255, 0.4),
+    rgba(0, 212, 255, 0.1)
+  );
+  border-radius: 1px;
+}
+
+/* Step number glow pulse */
+.resolution-path__step-number {
+  animation: stepPulse 2.5s ease-in-out infinite;
+}
+
+@keyframes stepPulse {
+  0%, 100% {
+    box-shadow: 0 0 8px rgba(0, 212, 255, 0.3);
+  }
+  50% {
+    box-shadow: 0 0 16px rgba(0, 212, 255, 0.6);
+  }
+}
+
+/* Step card hover */
+.resolution-path__step-card:hover {
+  border-color: #1a2a3a !important;
+  background: #161b22 !important;
+}
+
+/* Expanded step animation */
+.resolution-path__step-detail {
+  animation: detailSlideIn 0.3s ease-out;
+}
+
+@keyframes detailSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+    max-height: 0;
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+    max-height: 500px;
+  }
+}
+
+/* ---- Result Card Entrance Animations ---- */
+.resolution-results__card-entrance {
+  animation: cardEntrance 0.5s ease-out both;
+}
+
+.resolution-results__card-entrance:nth-child(1) {
+  animation-delay: 0s;
+}
+
+.resolution-results__card-entrance:nth-child(2) {
+  animation-delay: 0.1s;
+}
+
+.resolution-results__card-entrance:nth-child(3) {
+  animation-delay: 0.2s;
+}
+
+.resolution-results__card-entrance:nth-child(4) {
+  animation-delay: 0.3s;
+}
+
+@keyframes cardEntrance {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ---- Source Item Hover ---- */
+.resolution-results__source-item:hover {
+  border-color: #00d4ff !important;
+}
+
+/* ---- Root Cause Panel Confidence Bar Animation ---- */
+.root-cause-panel__confidence-fill {
+  animation: barGrow 0.8s ease-out;
+}
+
+@keyframes barGrow {
+  from {
+    width: 0%;
+  }
+}
+
+/* ---- Tip Item Hover ---- */
+.root-cause-panel__tip-item:hover {
+  border-color: rgba(0, 212, 255, 0.3) !important;
+}
+
+/* ---- Placeholder Idle Animation ---- */
+.resolution-engine__placeholder {
+  animation: placeholderPulse 3s ease-in-out infinite;
+}
+
+@keyframes placeholderPulse {
+  0%, 100% {
+    border-color: #1a2a3a;
+  }
+  50% {
+    border-color: rgba(0, 212, 255, 0.25);
+  }
+}
+
+/* ---- Loading Wrapper ---- */
+.resolution-engine__loading {
+  animation: cardEntrance 0.3s ease-out;
+}
+
+/* ---- Error Banner ---- */
+.resolution-engine__error {
+  animation: errorShake 0.4s ease;
+}
+
+@keyframes errorShake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-4px); }
+  40% { transform: translateX(4px); }
+  60% { transform: translateX(-3px); }
+  80% { transform: translateX(3px); }
+}
+
+/* ---- Scrollbar Styling ---- */
+.resolution-engine ::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.resolution-engine ::-webkit-scrollbar-track {
+  background: #0a0a0f;
+}
+
+.resolution-engine ::-webkit-scrollbar-thumb {
+  background: #1a2a3a;
+  border-radius: 3px;
+}
+
+.resolution-engine ::-webkit-scrollbar-thumb:hover {
+  background: #00d4ff;
+}
+
+/* ============================================================
+   Mobile Stacked Layout (768px breakpoint)
+   ============================================================ */
+@media (max-width: 768px) {
+  .resolution-engine__panels {
+    flex-direction: column !important;
+    display: block !important;
+  }
+
+  .resolution-path__timeline::before {
+    left: 10px;
+  }
+
+  .issue-input-form__urgency-pill {
+    flex: 1;
+    text-align: center;
+    min-width: 70px;
+  }
+
+  .resolution-results__header {
+    flex-direction: column !important;
+    align-items: flex-start !important;
+  }
+
+  .resolution-engine {
+    padding: 16px !important;
+  }
+}
+
+/* ---- Small mobile adjustments ---- */
+@media (max-width: 576px) {
+  .issue-input-form__urgency-pill {
+    font-size: 0.75rem !important;
+    padding: 6px 10px !important;
+  }
+
+  .resolution-path__timeline::before {
+    left: 8px;
+  }
+}
+
+/* ---- Large screen enhancements ---- */
+@media (min-width: 1200px) {
+  .resolution-engine__panels {
+    max-width: 1400px;
+  }
+}

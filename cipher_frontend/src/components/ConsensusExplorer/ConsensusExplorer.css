@@ -1,0 +1,470 @@
+/**
+ * ConsensusExplorer.css
+ * =====================
+ * C.I.P.H.E.R. v3.0 — Multi-LLM Consensus Explorer
+ * Agent H2 Build
+ *
+ * Animations for agreement meter, response card transitions,
+ * provider chip styling, consensus highlight effects, responsive layout.
+ *
+ * Fonts: Orbitron / Rajdhani / Share Tech Mono
+ * Colors: #0a0a0f / #00d4ff / #e0e0e0
+ */
+
+/* ================================================================== */
+/*  Font imports                                                       */
+/* ================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Rajdhani:wght@300;400;500;600;700&family=Share+Tech+Mono&display=swap');
+
+/* ================================================================== */
+/*  Root / reset for component scope                                   */
+/* ================================================================== */
+
+.consensus-explorer-root {
+  box-sizing: border-box;
+}
+
+.consensus-explorer-root *,
+.consensus-explorer-root *::before,
+.consensus-explorer-root *::after {
+  box-sizing: inherit;
+}
+
+/* ================================================================== */
+/*  Agreement meter animations                                         */
+/* ================================================================== */
+
+/* Ring progress draw-in */
+.agreement-ring-progress {
+  animation: ringDraw 1.4s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+}
+
+@keyframes ringDraw {
+  from {
+    stroke-dashoffset: 389.56; /* full circumference for r=62 */
+  }
+  /* end value set via inline style */
+}
+
+/* Pulsing glow ring */
+.agreement-pulse {
+  animation: meterPulse 2.8s ease-in-out infinite;
+}
+
+@keyframes meterPulse {
+  0%,
+  100% {
+    opacity: 0.08;
+    transform-origin: center;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.22;
+    transform: scale(1.04);
+  }
+}
+
+/* Bar fill shimmer */
+.agreement-bar-fill {
+  position: relative;
+  overflow: hidden;
+}
+
+.agreement-bar-fill::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.18) 50%,
+    transparent 100%
+  );
+  animation: barShimmer 2.5s ease-in-out infinite;
+}
+
+@keyframes barShimmer {
+  0% {
+    left: -100%;
+  }
+  100% {
+    left: 200%;
+  }
+}
+
+/* Confidence fill animation */
+.confidence-fill-anim {
+  animation: confidenceGrow 1s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+}
+
+@keyframes confidenceGrow {
+  from {
+    width: 0%;
+  }
+  /* end value set via inline style */
+}
+
+/* ================================================================== */
+/*  Response card transitions                                          */
+/* ================================================================== */
+
+.response-card-transition {
+  animation: cardSlideIn 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94) both;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease,
+    transform 0.2s ease;
+}
+
+.response-card-transition:hover {
+  border-color: #00d4ff40 !important;
+  box-shadow: 0 2px 20px rgba(0, 212, 255, 0.06);
+  transform: translateY(-1px);
+}
+
+@keyframes cardSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Staggered card entry */
+.response-card-transition:nth-child(1) { animation-delay: 0.05s; }
+.response-card-transition:nth-child(2) { animation-delay: 0.12s; }
+.response-card-transition:nth-child(3) { animation-delay: 0.19s; }
+.response-card-transition:nth-child(4) { animation-delay: 0.26s; }
+.response-card-transition:nth-child(5) { animation-delay: 0.33s; }
+.response-card-transition:nth-child(6) { animation-delay: 0.40s; }
+.response-card-transition:nth-child(7) { animation-delay: 0.47s; }
+.response-card-transition:nth-child(8) { animation-delay: 0.54s; }
+
+/* ================================================================== */
+/*  Provider chip styling                                              */
+/* ================================================================== */
+
+.provider-chip {
+  transition: all 0.2s ease;
+  cursor: pointer;
+}
+
+.provider-chip:hover {
+  border-color: #00d4ff !important;
+  box-shadow: 0 0 10px rgba(0, 212, 255, 0.15);
+  transform: translateY(-1px);
+}
+
+.provider-chip:active {
+  transform: scale(0.97);
+}
+
+/* ================================================================== */
+/*  Consensus highlight effects                                        */
+/* ================================================================== */
+
+.consensus-highlight {
+  position: relative;
+}
+
+.consensus-highlight::before {
+  content: '';
+  position: absolute;
+  top: -1px;
+  left: -1px;
+  right: -1px;
+  bottom: -1px;
+  border-radius: 15px;
+  background: linear-gradient(
+    135deg,
+    rgba(0, 212, 255, 0.12) 0%,
+    transparent 40%,
+    transparent 60%,
+    rgba(0, 212, 255, 0.08) 100%
+  );
+  pointer-events: none;
+  z-index: 0;
+  animation: consensusShimmer 4s ease-in-out infinite;
+}
+
+@keyframes consensusShimmer {
+  0%,
+  100% {
+    opacity: 0.5;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+.consensus-glow-bar {
+  animation: glowBarPulse 3s ease-in-out infinite;
+}
+
+@keyframes glowBarPulse {
+  0%,
+  100% {
+    opacity: 0.6;
+  }
+  50% {
+    opacity: 1;
+    box-shadow: 0 0 12px rgba(0, 212, 255, 0.25);
+  }
+}
+
+/* ================================================================== */
+/*  Consensus card inner content layering                              */
+/* ================================================================== */
+
+.consensus-card > *:not(.consensus-glow-bar):not(::before) {
+  position: relative;
+  z-index: 1;
+}
+
+/* ================================================================== */
+/*  Dissent card warning styling                                       */
+/* ================================================================== */
+
+.dissent-card:hover {
+  box-shadow: 0 2px 18px rgba(255, 82, 82, 0.08);
+}
+
+.difference-highlight {
+  animation: differenceFlash 0.6s ease-out;
+}
+
+@keyframes differenceFlash {
+  from {
+    background-color: rgba(255, 82, 82, 0.12);
+  }
+  to {
+    /* inherits inline background */
+  }
+}
+
+/* ================================================================== */
+/*  Consensus mode button interactions                                 */
+/* ================================================================== */
+
+.consensus-mode-btn {
+  transition: all 0.2s ease;
+}
+
+.consensus-mode-btn:hover {
+  border-color: #00d4ff88 !important;
+  background: rgba(0, 212, 255, 0.08) !important;
+  transform: translateY(-1px);
+}
+
+.consensus-mode-btn:active {
+  transform: scale(0.98);
+}
+
+/* ================================================================== */
+/*  Submit button effects                                              */
+/* ================================================================== */
+
+.consensus-submit-btn {
+  position: relative;
+  overflow: hidden;
+  transition: all 0.25s ease;
+}
+
+.consensus-submit-btn:not(:disabled):hover {
+  transform: translateY(-1px);
+  box-shadow: 0 0 24px rgba(0, 212, 255, 0.35) !important;
+}
+
+.consensus-submit-btn:not(:disabled):active {
+  transform: scale(0.97);
+}
+
+.consensus-submit-btn:not(:disabled)::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.12) 50%,
+    transparent 100%
+  );
+  animation: submitShimmer 3s ease-in-out infinite;
+}
+
+@keyframes submitShimmer {
+  0% {
+    left: -100%;
+  }
+  50% {
+    left: 100%;
+  }
+  100% {
+    left: 100%;
+  }
+}
+
+/* ================================================================== */
+/*  Query input focus glow                                             */
+/* ================================================================== */
+
+.query-input-panel textarea:focus {
+  border-color: #00d4ff !important;
+  box-shadow: 0 0 16px rgba(0, 212, 255, 0.15) !important;
+}
+
+/* ================================================================== */
+/*  Model card expand/collapse                                         */
+/* ================================================================== */
+
+.model-card [role='button']:focus-visible {
+  outline: 2px solid #00d4ff;
+  outline-offset: 2px;
+  border-radius: 8px;
+}
+
+/* ================================================================== */
+/*  Agreement meter container hover                                    */
+/* ================================================================== */
+
+.agreement-meter:hover .agreement-ring-progress {
+  filter: drop-shadow(0 0 10px currentColor) !important;
+}
+
+/* ================================================================== */
+/*  Loading / pulse animation (reusable)                               */
+/* ================================================================== */
+
+@keyframes cipherPulse {
+  0%,
+  100% {
+    opacity: 0.4;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+.cipher-loading-pulse {
+  animation: cipherPulse 1.6s ease-in-out infinite;
+}
+
+/* ================================================================== */
+/*  Scrollbar styling                                                  */
+/* ================================================================== */
+
+.consensus-explorer-root ::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.consensus-explorer-root ::-webkit-scrollbar-track {
+  background: #0a0a0f;
+  border-radius: 3px;
+}
+
+.consensus-explorer-root ::-webkit-scrollbar-thumb {
+  background: #00d4ff30;
+  border-radius: 3px;
+}
+
+.consensus-explorer-root ::-webkit-scrollbar-thumb:hover {
+  background: #00d4ff55;
+}
+
+/* ================================================================== */
+/*  Responsive layout                                                  */
+/* ================================================================== */
+
+@media (max-width: 768px) {
+  .consensus-explorer-root {
+    padding: 0.75rem !important;
+  }
+
+  .query-input-panel {
+    padding: 1rem !important;
+  }
+
+  .consensus-card {
+    padding: 1rem !important;
+  }
+
+  .agreement-meter {
+    padding: 1rem !important;
+  }
+
+  .model-card [role='button'] {
+    padding: 0.6rem 0.75rem !important;
+  }
+}
+
+@media (max-width: 480px) {
+  .consensus-explorer-root h1 {
+    font-size: 1.2rem !important;
+  }
+
+  .consensus-mode-btn {
+    min-width: 0 !important;
+    flex: 1 1 100% !important;
+  }
+}
+
+/* ================================================================== */
+/*  Reduced motion preferences                                         */
+/* ================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .agreement-ring-progress,
+  .agreement-pulse,
+  .agreement-bar-fill::after,
+  .confidence-fill-anim,
+  .response-card-transition,
+  .consensus-highlight::before,
+  .consensus-glow-bar,
+  .consensus-submit-btn::after,
+  .difference-highlight,
+  .cipher-loading-pulse {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .response-card-transition {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
+
+/* ================================================================== */
+/*  Print styles                                                       */
+/* ================================================================== */
+
+@media print {
+  .consensus-explorer-root {
+    background: #fff !important;
+    color: #111 !important;
+    padding: 1rem !important;
+  }
+
+  .consensus-card,
+  .model-card,
+  .dissent-card,
+  .agreement-meter,
+  .query-input-panel {
+    border-color: #ccc !important;
+    background: #fff !important;
+    box-shadow: none !important;
+  }
+
+  .consensus-submit-btn,
+  .consensus-mode-btn {
+    display: none !important;
+  }
+}

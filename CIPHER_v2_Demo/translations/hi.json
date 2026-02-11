@@ -1,0 +1,43 @@
+{
+  "language_code": "hi",
+  "language_name": "हिन्दी",
+  "app_name": "C.I.P.H.E.R.",
+  "menu": {
+    "main_title": "--- C.I.P.H.E.R. मुख्य मेनू ---",
+    "option_1": "नकली साक्षात्कार",
+    "option_2": "तकनीकी प्रश्न पूछें",
+    "option_3": "साइबर सुरक्षा प्रश्न पूछें",
+    "option_4": "सत्र इतिहास देखें",
+    "option_5": "नौकरी बाजार जानकारी",
+    "option_6": "कौशल अंतर विश्लेषण",
+    "option_7": "आवाज संकेत टॉगल करें",
+    "option_8": "प्रदाता चुनें",
+    "option_9": "बाहर निकलें",
+    "option_10": "वर्तनी जाँच टॉगल करें",
+    "option_11": "भाषा बदलें",
+    "option_12": "आवाज़ ट्रांसक्राइबर"
+  },
+  "prompts": {
+    "press_enter": "जारी रखने के लिए Enter दबाएं",
+    "select_option": "विकल्प चुनें:",
+    "job_title": "खोजने के लिए नौकरी शीर्षक:",
+    "location": "स्थान (शहर, राज्य या 'रिमोट'):"
+  },
+  "messages": {
+    "welcome": "C.I.P.H.E.R. में आपका स्वागत है! आइए मिलकर आपका IT करियर बनाएं।",
+    "found_jobs": "✓ {0} नौकरियां मिलीं",
+    "no_jobs": "कोई नौकरी नहीं मिली। अन्य खोज शब्द आज़माएं।",
+    "goodbye": "C.I.P.H.E.R. उपयोग करने के लिए धन्यवाद। अलविदा!",
+    "error": "त्रुटि: {0}",
+    "success": "सफलता!",
+    "language_changed": "भाषा बदल दी गई: {0}"
+  },
+  "language_selector": {
+    "title": "--- भाषा बदलें / CHANGE LANGUAGE ---",
+    "current": "वर्तमान भाषा: {0}",
+    "select": "भाषा चुनें [1-12]:",
+    "option_1": "English", "option_2": "Español", "option_3": "Français", "option_4": "Deutsch",
+    "option_5": "中文", "option_6": "日本語", "option_7": "한국어", "option_8": "Português",
+    "option_9": "Русский", "option_10": "العربية", "option_11": "हिन्दी", "option_12": "Italiano"
+  }
+}

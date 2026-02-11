@@ -1,0 +1,74 @@
+{
+  "language_code": "fr",
+  "language_name": "Français",
+  "app_name": "C.I.P.H.E.R.",
+  "app_description": "Plateforme Centralisée d'Intelligence pour l'Amélioration et la Préparation Humaine",
+  
+  "menu": {
+    "main_title": "--- MENU PRINCIPAL DE C.I.P.H.E.R. ---",
+    "option_1": "Entretien Simulé",
+    "option_2": "Poser une Question Technique",
+    "option_3": "Poser une Question de Cybersécurité",
+    "option_4": "Voir l'Historique des Sessions",
+    "option_5": "Intelligence du Marché de l'Emploi",
+    "option_6": "Analyse des Écarts de Compétences",
+    "option_7": "Activer/Désactiver les Indices Vocaux",
+    "option_8": "Sélectionner le Fournisseur",
+    "option_9": "Quitter",
+    "option_10": "Activer/Désactiver la Vérification Orthographique",
+    "option_11": "Changer de Langue",
+    "option_12": "Transcripteur Vocal"
+  },
+  
+  "prompts": {
+    "select_option": "Sélectionnez une option:",
+    "press_enter": "Appuyez sur Entrée pour continuer",
+    "job_title": "Titre du poste à rechercher:",
+    "location": "Lieu (ville, état ou 'Télétravail'):",
+    "searching": "Recherche de '{0}' à {1}...",
+    "enter_question": "Entrez votre question {0}:"
+  },
+  
+  "messages": {
+    "welcome": "Bienvenue à C.I.P.H.E.R. ! Construisons ensemble votre carrière IT.",
+    "found_jobs": "✓ Trouvé {0} emplois",
+    "no_jobs": "Aucun emploi trouvé. Essayez d'autres termes de recherche.",
+    "goodbye": "Merci d'avoir utilisé C.I.P.H.E.R. Au revoir!",
+    "voice_on": "Indices vocaux: ACTIVÉS",
+    "voice_off": "Indices vocaux: DÉSACTIVÉS",
+    "error": "Erreur: {0}",
+    "success": "Succès!",
+    "language_changed": "Langue changée en: {0}"
+  },
+  
+  "job_search": {
+    "title": "--- INTELLIGENCE DU MARCHÉ DE L'EMPLOI ---",
+    "results_found": "✓ Trouvé {0} emplois"
+  },
+  
+  "skills_gap": {
+    "title": "--- ANALYSE DES ÉCARTS DE COMPÉTENCES ---"
+  },
+  
+  "interview": {
+    "title": "--- ENTRETIEN SIMULÉ ---"
+  },
+  
+  "language_selector": {
+    "title": "--- CHANGER LA LANGUE / CHANGE LANGUAGE ---",
+    "current": "Langue actuelle: {0}",
+    "select": "Sélectionnez la langue [1-12]:",
+    "option_1": "English",
+    "option_2": "Español (Spanish)",
+    "option_3": "Français (French)",
+    "option_4": "Deutsch (German)",
+    "option_5": "中文 (Chinese)",
+    "option_6": "日本語 (Japanese)",
+    "option_7": "한국어 (Korean)",
+    "option_8": "Português (Portuguese)",
+    "option_9": "Русский (Russian)",
+    "option_10": "العربية (Arabic)",
+    "option_11": "हिन्दी (Hindi)",
+    "option_12": "Italiano (Italian)"
+  }
+}

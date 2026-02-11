@@ -1,0 +1,157 @@
+{
+  "language_code": "es",
+  "language_name": "Español",
+  "app_name": "C.I.P.H.E.R.",
+  "app_description": "Plataforma Centralizada de Inteligencia para Mejora y Preparación Humana",
+  
+  "menu": {
+    "main_title": "--- MENÚ PRINCIPAL DE C.I.P.H.E.R. ---",
+    "option_1": "Entrevista Simulada",
+    "option_2": "Hacer Pregunta Técnica",
+    "option_3": "Hacer Pregunta de Ciberseguridad",
+    "option_4": "Ver Historial de Sesiones",
+    "option_5": "Inteligencia del Mercado Laboral",
+    "option_6": "Análisis de Brecha de Habilidades",
+    "option_7": "Alternar Sugerencias de Voz",
+    "option_8": "Seleccionar Proveedor",
+    "option_9": "Salir",
+    "option_10": "Alternar Corrección Ortográfica",
+    "option_11": "Cambiar Idioma",
+    "option_12": "Transcriptor de Voz"
+  },
+  
+  "prompts": {
+    "select_option": "Selecciona opción:",
+    "press_enter": "Presiona Enter para continuar",
+    "job_title": "Título del trabajo a buscar:",
+    "location": "Ubicación (ciudad, estado o 'Remoto'):",
+    "location_type": "Seleccione tipo de ubicación:",
+    "location_type_1": "Ciudad, Estado (ej., 'San Francisco, CA')",
+    "location_type_2": "Código Postal (ej., '94102')",
+    "location_type_3": "Remoto (búsqueda nacional)",
+    "radius": "Radio de búsqueda (millas):",
+    "radius_option_a": "Ubicación exacta solamente",
+    "radius_option_b": "25 millas",
+    "radius_option_c": "50 millas",
+    "radius_option_d": "75 millas",
+    "radius_option_e": "100 millas",
+    "radius_option_custom": "Personalizado (ingrese millas)",
+    "searching": "Buscando '{0}' en {1}...",
+    "enter_question": "Ingrese su pregunta de {0}:",
+    "resume_method": "Seleccione método de entrada de currículum:",
+    "resume_method_1": "Pegar texto",
+    "resume_method_2": "Cargar desde archivo (.txt o .pdf)",
+    "resume_method_3": "Usar muestra integrada (dev/security/pm)",
+    "resume_method_4": "Obtener desde URL (txt o pdf)",
+    "paste_resume": "Pegue su currículum (Ctrl+Z + Enter cuando termine):",
+    "file_path": "Ingrese ruta del archivo:",
+    "sample_type": "Elegir muestra [dev/security/pm]:",
+    "url": "Ingrese URL:"
+  },
+  
+  "messages": {
+    "welcome": "¡Bienvenido a C.I.P.H.E.R.! Construyamos tu carrera en TI juntos.",
+    "found_jobs": "✓ Se encontraron {0} trabajos",
+    "no_jobs": "No se encontraron trabajos. Intente con otros términos de búsqueda.",
+    "goodbye": "¡Gracias por usar C.I.P.H.E.R.! ¡Adiós!",
+    "voice_on": "Sugerencias de voz: ACTIVADO",
+    "voice_off": "Sugerencias de voz: DESACTIVADO",
+    "spell_check_on": "Corrección ortográfica: ACTIVADO",
+    "spell_check_off": "Corrección ortográfica: DESACTIVADO",
+    "loading": "Cargando...",
+    "error": "Error: {0}",
+    "success": "¡Éxito!",
+    "analyzing": "Analizando...",
+    "processing": "Procesando...",
+    "language_changed": "Idioma cambiado a: {0}"
+  },
+  
+  "job_search": {
+    "title": "--- INTELIGENCIA DEL MERCADO LABORAL ---",
+    "searching_message": "Buscando '{0}' en {1}...",
+    "results_found": "✓ Se encontraron {0} trabajos",
+    "no_results": "No se encontraron trabajos. Intente con otros términos.",
+    "job_details": "Trabajo {0}:",
+    "company": "Empresa:",
+    "location": "Ubicación:",
+    "salary": "Salario:",
+    "skills": "Habilidades:",
+    "type": "Tipo:",
+    "distance": "Distancia:",
+    "miles_away": "{0} millas de distancia",
+    "remote": "Remoto",
+    "top_skills_title": "Principales Habilidades en el Mercado:",
+    "jobs_count": "{0} trabajos"
+  },
+  
+  "skills_gap": {
+    "title": "--- ANÁLISIS DE BRECHA DE HABILIDADES ---",
+    "description": "Esto analizará sus habilidades contra las demandas actuales del mercado laboral.",
+    "analyzing_market": "Analizando mercado laboral...",
+    "report_title": "INFORME DE ANÁLISIS DE BRECHA DE HABILIDADES",
+    "resume_skills": "Habilidades Encontradas en Currículum:",
+    "market_skills": "Habilidades Requeridas en el Mercado:",
+    "coverage": "Cobertura:",
+    "matched": "Habilidades Coincidentes:",
+    "missing": "Habilidades Faltantes:",
+    "top_missing_title": "PRINCIPALES HABILIDADES FALTANTES (Mayor Demanda)",
+    "top_transferable_title": "PRINCIPALES HABILIDADES TRANSFERIBLES (Usted Tiene y el Mercado Quiere)",
+    "demand": "Demanda:",
+    "avg_salary": "Salario Promedio:",
+    "recommendations_title": "RECOMENDACIONES",
+    "focus_learning": "• Enfocarse en aprender: {0}",
+    "highlight_expertise": "• Destacar experiencia existente: {0}",
+    "upskilling_opportunity": "• Considere mejorar habilidades: Cubre {0}% de las habilidades del mercado.",
+    "action_items": "ELEMENTOS DE ACCIÓN:",
+    "priority_learn": "→ Prioridad: Aprender {0} - mayor demanda del mercado",
+    "coverage_status": "→ Cobertura de habilidades en {0}% - {1}",
+    "valuable_skills": "→ Tiene {0} habilidades valiosas - aproveche estas en entrevistas"
+  },
+  
+  "interview": {
+    "title": "--- ENTREVISTA SIMULADA ---",
+    "job_title_prompt": "Título del trabajo para el que se está entrevistando:",
+    "job_description_prompt": "Descripción del trabajo (opcional, presione Enter para omitir):",
+    "starting": "Iniciando entrevista simulada para: {0}",
+    "question": "Pregunta {0}:",
+    "your_answer": "Su respuesta:",
+    "feedback": "Retroalimentación:",
+    "continue": "¿Continuar? (s/n):",
+    "session_complete": "¡Sesión de entrevista completada!"
+  },
+  
+  "history": {
+    "title": "--- HISTORIAL DE SESIONES ---",
+    "no_history": "No hay historial de sesiones disponible.",
+    "session": "Sesión {0}:",
+    "timestamp": "Marca de tiempo:",
+    "type": "Tipo:",
+    "question": "Pregunta:",
+    "answer": "Respuesta:"
+  },
+  
+  "provider": {
+    "title": "--- SELECCIONAR PROVEEDOR ---",
+    "current": "Proveedor actual: {0}",
+    "select_prompt": "Seleccione proveedor:",
+    "provider_selected": "Proveedor cambiado a: {0}"
+  },
+  
+  "language_selector": {
+    "title": "--- CAMBIAR IDIOMA / CHANGE LANGUAGE / CHANGER LA LANGUE ---",
+    "current": "Idioma actual: {0}",
+    "select": "Seleccione idioma [1-12]:",
+    "option_1": "English (Inglés)",
+    "option_2": "Español",
+    "option_3": "Français (Francés)",
+    "option_4": "Deutsch (Alemán)",
+    "option_5": "中文 (Chino)",
+    "option_6": "日本語 (Japonés)",
+    "option_7": "한국어 (Coreano)",
+    "option_8": "Português (Portugués)",
+    "option_9": "Русский (Ruso)",
+    "option_10": "العربية (Árabe)",
+    "option_11": "हिन्दी (Hindi)",
+    "option_12": "Italiano"
+  }
+}

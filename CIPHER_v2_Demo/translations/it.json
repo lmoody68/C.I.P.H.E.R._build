@@ -1,0 +1,43 @@
+{
+  "language_code": "it",
+  "language_name": "Italiano",
+  "app_name": "C.I.P.H.E.R.",
+  "menu": {
+    "main_title": "--- MENU PRINCIPALE DI C.I.P.H.E.R. ---",
+    "option_1": "Colloquio Simulato",
+    "option_2": "Fai una Domanda Tecnica",
+    "option_3": "Fai una Domanda sulla Sicurezza Informatica",
+    "option_4": "Visualizza Cronologia Sessioni",
+    "option_5": "Informazioni sul Mercato del Lavoro",
+    "option_6": "Analisi delle Lacune nelle Competenze",
+    "option_7": "Attiva/Disattiva Suggerimenti Vocali",
+    "option_8": "Seleziona Fornitore",
+    "option_9": "Esci",
+    "option_10": "Attiva/Disattiva Controllo Ortografico",
+    "option_11": "Cambia Lingua",
+    "option_12": "Trascrittore Vocale"
+  },
+  "prompts": {
+    "press_enter": "Premi Invio per continuare",
+    "select_option": "Seleziona opzione:",
+    "job_title": "Titolo lavoro da cercare:",
+    "location": "Posizione (città, stato o 'Remoto'):"
+  },
+  "messages": {
+    "welcome": "Benvenuto in C.I.P.H.E.R.! Costruiamo insieme la tua carriera IT.",
+    "found_jobs": "✓ Trovati {0} lavori",
+    "no_jobs": "Nessun lavoro trovato. Prova altri termini di ricerca.",
+    "goodbye": "Grazie per aver utilizzato C.I.P.H.E.R. Arrivederci!",
+    "error": "Errore: {0}",
+    "success": "Successo!",
+    "language_changed": "Lingua cambiata in: {0}"
+  },
+  "language_selector": {
+    "title": "--- CAMBIA LINGUA / CHANGE LANGUAGE ---",
+    "current": "Lingua attuale: {0}",
+    "select": "Seleziona lingua [1-12]:",
+    "option_1": "English", "option_2": "Español", "option_3": "Français", "option_4": "Deutsch",
+    "option_5": "中文", "option_6": "日本語", "option_7": "한국어", "option_8": "Português",
+    "option_9": "Русский", "option_10": "العربية", "option_11": "हिन्दी", "option_12": "Italiano"
+  }
+}

@@ -1,0 +1,3 @@
+Please add a resume writing per specific IT role-based, resume upload or job description feature... so that if a user uploads their current resume or a job description C.I.P.H.E.R. will rewrite the resume for the user based off the job description, resume analysis updates or specific IT role
+
+I want C.I.P.H.E.R. to be a "living" "growing" "learning" entity, knowledge base of IT knowledge information... basically, the more information you feed into or train C.I.P.H.E.R. with the "SMARTER" it becomes

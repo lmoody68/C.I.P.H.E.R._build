@@ -1,0 +1,665 @@
+/* ============================================================
+   C.I.P.H.E.R. v3.0 — Study Hub Companion CSS
+   Agent H3 — Jupyter Notebook Study Hub Frontend
+   N.O.R.M.A. Pattern: companion .css for animations & pseudo-elements
+   ============================================================ */
+
+/* ---- Global keyframes ---- */
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes pulseGlow {
+  0%, 100% { box-shadow: 0 0 8px rgba(0, 212, 255, 0.2); }
+  50% { box-shadow: 0 0 20px rgba(0, 212, 255, 0.45); }
+}
+
+@keyframes slideInRight {
+  from { opacity: 0; transform: translateX(24px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes slideInLeft {
+  from { opacity: 0; transform: translateX(-24px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes scaleIn {
+  from { opacity: 0; transform: scale(0.92); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes progressPulse {
+  0% { background-position: 0% 50%; }
+  100% { background-position: 200% 50%; }
+}
+
+@keyframes borderDash {
+  from { stroke-dashoffset: 0; }
+  to { stroke-dashoffset: 20; }
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+/* ---- Sub-tab bar ---- */
+.studyhub-tab-bar {
+  display: flex;
+  gap: 4px;
+  overflow-x: auto;
+  padding-bottom: 4px;
+  scrollbar-width: thin;
+  scrollbar-color: #1a2a3a transparent;
+}
+
+.studyhub-tab-bar::-webkit-scrollbar {
+  height: 3px;
+}
+
+.studyhub-tab-bar::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.studyhub-tab-bar::-webkit-scrollbar-thumb {
+  background: #1a2a3a;
+  border-radius: 3px;
+}
+
+.studyhub-tab-btn {
+  white-space: nowrap;
+  padding: 8px 16px;
+  border: 1px solid #1a2a3a;
+  border-radius: 4px 4px 0 0;
+  background: transparent;
+  color: #a0a0b0;
+  font-family: 'Rajdhani', sans-serif;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  letter-spacing: 0.5px;
+}
+
+.studyhub-tab-btn:hover {
+  color: #00d4ff;
+  background: rgba(0, 212, 255, 0.05);
+  border-color: rgba(0, 212, 255, 0.3);
+}
+
+.studyhub-tab-btn.active {
+  color: #00d4ff;
+  background: rgba(0, 212, 255, 0.1);
+  border-color: #00d4ff;
+  border-bottom-color: #0a0a0f;
+  box-shadow: 0 -2px 8px rgba(0, 212, 255, 0.15);
+}
+
+/* ---- Drag & Drop Zone ---- */
+.studyhub-dropzone {
+  border: 2px dashed #00d4ff;
+  border-radius: 12px;
+  padding: 48px 32px;
+  text-align: center;
+  transition: all 0.25s ease;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+  background: rgba(0, 212, 255, 0.02);
+}
+
+.studyhub-dropzone::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at center, rgba(0, 212, 255, 0.06) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.studyhub-dropzone:hover,
+.studyhub-dropzone.drag-active {
+  border-color: #66e5ff;
+  background: rgba(0, 212, 255, 0.06);
+  box-shadow: 0 0 24px rgba(0, 212, 255, 0.15);
+}
+
+.studyhub-dropzone.drag-active {
+  animation: pulseGlow 1.2s ease-in-out infinite;
+}
+
+.studyhub-dropzone-icon {
+  font-size: 3rem;
+  margin-bottom: 16px;
+  display: block;
+  opacity: 0.7;
+}
+
+.studyhub-dropzone-text {
+  font-family: 'Rajdhani', sans-serif;
+  font-size: 1.1rem;
+  color: #e0e0e0;
+  margin: 0 0 8px 0;
+}
+
+.studyhub-dropzone-subtext {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 0.8rem;
+  color: #6a6a7a;
+  margin: 0;
+}
+
+/* ---- Upload progress ---- */
+.studyhub-upload-progress {
+  margin-top: 20px;
+  animation: fadeIn 0.3s ease;
+}
+
+.studyhub-upload-progress-bar {
+  width: 100%;
+  height: 6px;
+  background: #1a2a3a;
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.studyhub-upload-progress-fill {
+  height: 100%;
+  border-radius: 3px;
+  background: linear-gradient(90deg, #00d4ff, #66e5ff, #00d4ff);
+  background-size: 200% 100%;
+  animation: progressPulse 1.5s linear infinite;
+  transition: width 0.3s ease;
+}
+
+/* ---- Flashcard flip animation ---- */
+.studyhub-flashcard-wrapper {
+  perspective: 1000px;
+  cursor: pointer;
+}
+
+.studyhub-flashcard-inner {
+  position: relative;
+  width: 100%;
+  min-height: 280px;
+  transition: transform 0.6s cubic-bezier(0.4, 0.0, 0.2, 1);
+  transform-style: preserve-3d;
+}
+
+.studyhub-flashcard-inner.flipped {
+  transform: rotateY(180deg);
+}
+
+.studyhub-flashcard-front,
+.studyhub-flashcard-back {
+  position: absolute;
+  width: 100%;
+  min-height: 280px;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  border-radius: 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 32px;
+  box-sizing: border-box;
+}
+
+.studyhub-flashcard-front {
+  background: linear-gradient(135deg, #1a1a2e 0%, #0d1117 100%);
+  border: 1px solid #1a2a3a;
+}
+
+.studyhub-flashcard-back {
+  background: linear-gradient(135deg, #0d1117 0%, #1a1a2e 100%);
+  border: 1px solid #00d4ff;
+  transform: rotateY(180deg);
+  box-shadow: 0 0 15px rgba(0, 212, 255, 0.15);
+}
+
+/* ---- Code Walkthrough Navigation ---- */
+.studyhub-walkthrough-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 12px 0;
+}
+
+.studyhub-walkthrough-nav-btn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 18px;
+  border: 1px solid #1a2a3a;
+  border-radius: 4px;
+  background: transparent;
+  color: #a0a0b0;
+  font-family: 'Rajdhani', sans-serif;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.studyhub-walkthrough-nav-btn:hover:not(:disabled) {
+  color: #00d4ff;
+  border-color: #00d4ff;
+  background: rgba(0, 212, 255, 0.05);
+}
+
+.studyhub-walkthrough-nav-btn:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.studyhub-walkthrough-counter {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 0.85rem;
+  color: #00d4ff;
+  letter-spacing: 1px;
+}
+
+/* ---- Notebook cell styling ---- */
+.studyhub-cell {
+  border: 1px solid #1a2a3a;
+  border-radius: 8px;
+  overflow: hidden;
+  margin-bottom: 12px;
+  transition: all 0.25s ease;
+  animation: fadeInUp 0.35s ease;
+}
+
+.studyhub-cell:hover {
+  border-color: rgba(0, 212, 255, 0.3);
+}
+
+.studyhub-cell-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 14px;
+  background: #161b22;
+  border-bottom: 1px solid #1a2a3a;
+  cursor: pointer;
+  user-select: none;
+}
+
+.studyhub-cell-header:hover {
+  background: #1e2a3a;
+}
+
+.studyhub-cell-label {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 0.78rem;
+  color: #a0a0b0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.studyhub-cell-type-badge {
+  padding: 2px 8px;
+  border-radius: 9999px;
+  font-size: 0.68rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.studyhub-cell-type-badge.code {
+  background: rgba(0, 212, 255, 0.12);
+  color: #00d4ff;
+}
+
+.studyhub-cell-type-badge.markdown {
+  background: rgba(0, 255, 136, 0.12);
+  color: #00ff88;
+}
+
+.studyhub-cell-expand-icon {
+  color: #6a6a7a;
+  transition: transform 0.25s ease;
+  font-size: 0.75rem;
+}
+
+.studyhub-cell-expand-icon.expanded {
+  transform: rotate(90deg);
+}
+
+.studyhub-cell-body {
+  padding: 14px;
+  background: #0d1117;
+  animation: fadeIn 0.3s ease;
+}
+
+.studyhub-cell-explanation {
+  margin-top: 12px;
+  padding: 12px 14px;
+  background: rgba(0, 212, 255, 0.04);
+  border-left: 3px solid #00d4ff;
+  border-radius: 0 4px 4px 0;
+  animation: slideInRight 0.3s ease;
+}
+
+.studyhub-cell-explanation p {
+  margin: 0;
+  font-family: 'Rajdhani', sans-serif;
+  font-size: 0.9rem;
+  color: #e0e0e0;
+  line-height: 1.65;
+}
+
+/* ---- Progress animations ---- */
+.studyhub-progress-ring {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.studyhub-progress-ring svg {
+  transform: rotate(-90deg);
+}
+
+.studyhub-progress-ring-value {
+  position: absolute;
+  font-family: 'Orbitron', sans-serif;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #00d4ff;
+}
+
+/* ---- Concept Explorer ---- */
+.studyhub-concept-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 12px;
+}
+
+.studyhub-concept-chip {
+  padding: 10px 16px;
+  border: 1px solid #1a2a3a;
+  border-radius: 8px;
+  background: #1a1a2e;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  font-family: 'Rajdhani', sans-serif;
+  font-size: 0.9rem;
+  color: #e0e0e0;
+}
+
+.studyhub-concept-chip:hover {
+  border-color: #00d4ff;
+  background: rgba(0, 212, 255, 0.06);
+  box-shadow: 0 2px 12px rgba(0, 212, 255, 0.1);
+  color: #00d4ff;
+}
+
+.studyhub-concept-chip.selected {
+  border-color: #00d4ff;
+  background: rgba(0, 212, 255, 0.12);
+  color: #00d4ff;
+  box-shadow: 0 0 12px rgba(0, 212, 255, 0.2);
+}
+
+/* ---- Multi-Perspective tabs ---- */
+.studyhub-perspective-tabs {
+  display: flex;
+  gap: 2px;
+  background: #0d1117;
+  border-radius: 8px;
+  padding: 4px;
+  overflow-x: auto;
+}
+
+.studyhub-perspective-tab {
+  flex: 1;
+  padding: 8px 12px;
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+  color: #6a6a7a;
+  font-family: 'Rajdhani', sans-serif;
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  white-space: nowrap;
+  text-align: center;
+}
+
+.studyhub-perspective-tab:hover {
+  color: #a0a0b0;
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.studyhub-perspective-tab.active {
+  color: #00d4ff;
+  background: rgba(0, 212, 255, 0.1);
+}
+
+/* ---- Responsive grid ---- */
+.studyhub-overview-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 16px;
+}
+
+.studyhub-stat-card {
+  padding: 20px;
+  border: 1px solid #1a2a3a;
+  border-radius: 8px;
+  background: #1a1a2e;
+  text-align: center;
+  transition: all 0.25s ease;
+  animation: scaleIn 0.3s ease;
+}
+
+.studyhub-stat-card:hover {
+  border-color: rgba(0, 212, 255, 0.3);
+  box-shadow: 0 2px 12px rgba(0, 212, 255, 0.1);
+}
+
+.studyhub-stat-value {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: #00d4ff;
+  margin-bottom: 4px;
+}
+
+.studyhub-stat-label {
+  font-family: 'Rajdhani', sans-serif;
+  font-size: 0.8rem;
+  color: #6a6a7a;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+/* ---- Study guide sections ---- */
+.studyhub-guide-section {
+  margin-bottom: 24px;
+  animation: fadeInUp 0.35s ease;
+}
+
+.studyhub-guide-section-title {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 1rem;
+  color: #00d4ff;
+  margin: 0 0 12px 0;
+  padding-bottom: 8px;
+  border-bottom: 1px solid #1a2a3a;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.studyhub-guide-content {
+  font-family: 'Rajdhani', sans-serif;
+  font-size: 0.95rem;
+  color: #e0e0e0;
+  line-height: 1.7;
+}
+
+.studyhub-guide-concept-tag {
+  display: inline-block;
+  padding: 2px 10px;
+  margin: 3px;
+  border-radius: 9999px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  background: rgba(0, 212, 255, 0.1);
+  color: #00d4ff;
+  border: 1px solid rgba(0, 212, 255, 0.2);
+}
+
+/* ---- Debug helper ---- */
+.studyhub-debug-hint {
+  padding: 12px 16px;
+  border-left: 3px solid #ffaa00;
+  background: rgba(255, 170, 0, 0.05);
+  border-radius: 0 6px 6px 0;
+  margin-bottom: 8px;
+  animation: slideInLeft 0.3s ease;
+}
+
+.studyhub-debug-fix {
+  padding: 12px 16px;
+  border-left: 3px solid #00ff88;
+  background: rgba(0, 255, 136, 0.04);
+  border-radius: 0 6px 6px 0;
+  margin-bottom: 8px;
+  animation: slideInRight 0.3s ease;
+}
+
+/* ---- Formula verifier ---- */
+.studyhub-formula-display {
+  padding: 20px;
+  text-align: center;
+  background: #0d1117;
+  border: 1px solid #1a2a3a;
+  border-radius: 8px;
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 1.2rem;
+  color: #e0e0e0;
+  letter-spacing: 1px;
+  overflow-x: auto;
+}
+
+/* ---- Exam prep ---- */
+.studyhub-exam-question {
+  animation: fadeInUp 0.35s ease;
+}
+
+.studyhub-exam-option {
+  display: block;
+  width: 100%;
+  text-align: left;
+  padding: 12px 16px;
+  margin-bottom: 8px;
+  border: 1px solid #1a2a3a;
+  border-radius: 6px;
+  background: #1a1a2e;
+  color: #e0e0e0;
+  font-family: 'Rajdhani', sans-serif;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.studyhub-exam-option:hover {
+  border-color: #00d4ff;
+  background: rgba(0, 212, 255, 0.05);
+}
+
+.studyhub-exam-option.selected {
+  border-color: #00d4ff;
+  background: rgba(0, 212, 255, 0.1);
+  color: #00d4ff;
+}
+
+.studyhub-exam-option.correct {
+  border-color: #00ff88;
+  background: rgba(0, 255, 136, 0.1);
+  color: #00ff88;
+}
+
+.studyhub-exam-option.incorrect {
+  border-color: #ff4444;
+  background: rgba(255, 68, 68, 0.1);
+  color: #ff4444;
+}
+
+/* ---- Responsive breakpoints ---- */
+@media (max-width: 768px) {
+  .studyhub-tab-bar {
+    gap: 2px;
+  }
+
+  .studyhub-tab-btn {
+    padding: 6px 10px;
+    font-size: 0.78rem;
+  }
+
+  .studyhub-overview-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .studyhub-concept-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .studyhub-flashcard-front,
+  .studyhub-flashcard-back {
+    min-height: 220px;
+    padding: 24px;
+  }
+
+  .studyhub-perspective-tabs {
+    flex-wrap: nowrap;
+  }
+
+  .studyhub-perspective-tab {
+    font-size: 0.72rem;
+    padding: 6px 8px;
+  }
+
+  .studyhub-dropzone {
+    padding: 32px 20px;
+  }
+
+  .studyhub-walkthrough-nav {
+    flex-wrap: wrap;
+    gap: 8px;
+    justify-content: center;
+  }
+}
+
+@media (max-width: 576px) {
+  .studyhub-overview-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .studyhub-stat-value {
+    font-size: 1.4rem;
+  }
+
+  .studyhub-flashcard-front,
+  .studyhub-flashcard-back {
+    min-height: 180px;
+    padding: 18px;
+  }
+}

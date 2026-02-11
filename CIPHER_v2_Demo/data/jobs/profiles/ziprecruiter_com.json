@@ -3,11 +3,11 @@
   "discovered": "2026-01-17T13:45:15.402981",
   "methods": {
     "static": {
-      "success_count": 2,
+      "success_count": 4,
       "fail_count": 0,
       "success_rate": 1.0,
       "avg_results": 1.0
     }
   },
-  "total_scrapes": 2
+  "total_scrapes": 4
 }

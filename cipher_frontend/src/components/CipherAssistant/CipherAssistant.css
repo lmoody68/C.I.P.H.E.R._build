@@ -1,0 +1,100 @@
+/* C.I.P.H.E.R. v3.0 — CipherAssistant Floating Chat Styles */
+
+/* Floating trigger orb */
+@keyframes cipherAssistantPulse {
+  0%, 100% {
+    box-shadow:
+      0 0 12px rgba(0, 212, 255, 0.3),
+      0 0 24px rgba(0, 212, 255, 0.1);
+  }
+  50% {
+    box-shadow:
+      0 0 20px rgba(0, 212, 255, 0.5),
+      0 0 40px rgba(0, 212, 255, 0.2);
+  }
+}
+
+@keyframes cipherAssistantSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes cipherAssistantFadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes cipherTypingDot {
+  0%, 80%, 100% { opacity: 0.3; transform: scale(0.8); }
+  40% { opacity: 1; transform: scale(1.2); }
+}
+
+@keyframes cipherSpeakerPulse {
+  0%, 100% { filter: drop-shadow(0 0 2px rgba(0, 212, 255, 0.4)); }
+  50% { filter: drop-shadow(0 0 8px rgba(0, 212, 255, 0.8)); }
+}
+
+/* Chat panel slide-up */
+.cipher-assistant-panel {
+  animation: cipherAssistantSlideUp 0.3s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+/* Backdrop */
+.cipher-assistant-backdrop {
+  animation: cipherAssistantFadeIn 0.2s ease-out forwards;
+}
+
+/* Message appear animation */
+.cipher-assistant-msg {
+  animation: cipherAssistantSlideUp 0.25s ease-out forwards;
+}
+
+/* Typing indicator dots */
+.cipher-typing-dot {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #00d4ff;
+  margin: 0 2px;
+}
+.cipher-typing-dot:nth-child(1) { animation: cipherTypingDot 1.2s ease-in-out infinite 0s; }
+.cipher-typing-dot:nth-child(2) { animation: cipherTypingDot 1.2s ease-in-out infinite 0.2s; }
+.cipher-typing-dot:nth-child(3) { animation: cipherTypingDot 1.2s ease-in-out infinite 0.4s; }
+
+/* Speaker pulse when active */
+.cipher-speaker-active {
+  animation: cipherSpeakerPulse 1s ease-in-out infinite;
+}
+
+/* Scrollbar for message area */
+.cipher-assistant-messages::-webkit-scrollbar {
+  width: 4px;
+}
+.cipher-assistant-messages::-webkit-scrollbar-track {
+  background: transparent;
+}
+.cipher-assistant-messages::-webkit-scrollbar-thumb {
+  background: rgba(0, 212, 255, 0.2);
+  border-radius: 4px;
+}
+.cipher-assistant-messages::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 212, 255, 0.4);
+}
+
+/* Mic button pulse when listening */
+.cipher-assistant-mic-active {
+  animation: cipherAssistantPulse 1.5s ease-in-out infinite;
+}
+
+/* Input area focus glow */
+.cipher-assistant-input:focus {
+  border-color: #00d4ff !important;
+  box-shadow: 0 0 8px rgba(0, 212, 255, 0.2) !important;
+}

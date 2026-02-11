@@ -1,0 +1,29 @@
+NAME: Casey Morgan
+TITLE: Security Engineer
+LOCATION: Remote / Hybrid
+
+SUMMARY
+Security engineer focused on cloud security, threat modeling, and incident response. Experience hardening Kubernetes workloads and building detections.
+
+SKILLS
+- Security: Threat modeling, incident response, SIEM (Splunk), IDS/IPS, vuln management
+- Cloud: AWS security (IAM, KMS, VPC, WAF), EKS hardening, Terraform guardrails
+- AppSec: SAST/DAST, dependency scanning, secrets management
+- Detection/Response: Sigma rules, OSQuery, Sysmon, MITRE ATT&CK mapping
+- Languages: Python, Bash, Go (basic)
+
+EXPERIENCE
+ShieldWorks — Security Engineer (2020–Present)
+- Built detections for EKS workloads; reduced mean time to detect by 40%.
+- Implemented Terraform guardrails and OPA policies for least privilege.
+- Led incident response tabletop and improved playbooks for ransomware scenarios.
+
+SecurePath — Security Analyst (2017–2020)
+- Tuned SIEM rules, cutting false positives by 30%.
+- Ran vuln management program and coordinated patching across 5 product teams.
+
+EDUCATION
+B.S. Information Security
+
+CERTS
+CISSP, Security+, AWS Security Specialty

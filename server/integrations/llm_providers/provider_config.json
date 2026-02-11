@@ -1,0 +1,160 @@
+{
+  "providers": {
+    "openai": {
+      "name": "OpenAI",
+      "tier": 3,
+      "default_model": "gpt-4o-mini",
+      "models": ["gpt-4o-mini", "gpt-4o", "gpt-3.5-turbo"],
+      "cost_per_1m_tokens": 2.50,
+      "rate_limits": {
+        "requests_per_minute": 500,
+        "tokens_per_minute": 200000
+      },
+      "specializations": ["general", "code", "creative", "research"],
+      "env_var": "OPENAI_API_KEY"
+    },
+    "anthropic": {
+      "name": "Anthropic",
+      "tier": 3,
+      "default_model": "claude-sonnet-4-5-20250929",
+      "models": ["claude-sonnet-4-5-20250929", "claude-haiku-4-5-20251001"],
+      "cost_per_1m_tokens": 3.00,
+      "rate_limits": {
+        "requests_per_minute": 300,
+        "tokens_per_minute": 150000
+      },
+      "specializations": ["general", "code", "creative", "research", "troubleshooting"],
+      "env_var": "ANTHROPIC_API_KEY"
+    },
+    "google": {
+      "name": "Google Gemini",
+      "tier": 1,
+      "default_model": "gemini-2.0-flash",
+      "models": ["gemini-2.0-flash", "gemini-1.5-pro"],
+      "cost_per_1m_tokens": 0.0,
+      "rate_limits": {
+        "requests_per_minute": 60,
+        "tokens_per_minute": 1000000
+      },
+      "specializations": ["general", "research", "creative"],
+      "env_var": "GOOGLE_API_KEY"
+    },
+    "deepseek": {
+      "name": "DeepSeek",
+      "tier": 2,
+      "default_model": "deepseek-chat",
+      "models": ["deepseek-chat", "deepseek-coder"],
+      "cost_per_1m_tokens": 0.14,
+      "rate_limits": {
+        "requests_per_minute": 300,
+        "tokens_per_minute": 300000
+      },
+      "specializations": ["code", "general", "math"],
+      "env_var": "DEEPSEEK_API_KEY"
+    },
+    "mistral": {
+      "name": "Mistral AI",
+      "tier": 3,
+      "default_model": "mistral-large-latest",
+      "models": ["mistral-large-latest", "mistral-small-latest"],
+      "cost_per_1m_tokens": 2.00,
+      "rate_limits": {
+        "requests_per_minute": 300,
+        "tokens_per_minute": 200000
+      },
+      "specializations": ["general", "code", "creative"],
+      "env_var": "MISTRAL_API_KEY"
+    },
+    "cohere": {
+      "name": "Cohere",
+      "tier": 4,
+      "default_model": "command-r-plus",
+      "models": ["command-r-plus", "command-r"],
+      "cost_per_1m_tokens": 3.00,
+      "rate_limits": {
+        "requests_per_minute": 100,
+        "tokens_per_minute": 100000
+      },
+      "specializations": ["research", "general"],
+      "env_var": "COHERE_API_KEY"
+    },
+    "perplexity": {
+      "name": "Perplexity",
+      "tier": 3,
+      "default_model": "sonar-pro",
+      "models": ["sonar-pro", "sonar"],
+      "cost_per_1m_tokens": 5.00,
+      "rate_limits": {
+        "requests_per_minute": 100,
+        "tokens_per_minute": 100000
+      },
+      "specializations": ["research", "general"],
+      "env_var": "PERPLEXITY_API_KEY"
+    },
+    "together": {
+      "name": "Together.ai",
+      "tier": 2,
+      "default_model": "meta-llama/Llama-3-70b-chat-hf",
+      "models": ["meta-llama/Llama-3-70b-chat-hf", "mistralai/Mixtral-8x7B-Instruct-v0.1"],
+      "cost_per_1m_tokens": 0.90,
+      "rate_limits": {
+        "requests_per_minute": 600,
+        "tokens_per_minute": 500000
+      },
+      "specializations": ["general", "code"],
+      "env_var": "TOGETHER_API_KEY"
+    },
+    "groq": {
+      "name": "Groq",
+      "tier": 1,
+      "default_model": "llama-3.1-70b-versatile",
+      "models": ["llama-3.1-70b-versatile", "mixtral-8x7b-32768"],
+      "cost_per_1m_tokens": 0.0,
+      "rate_limits": {
+        "requests_per_minute": 30,
+        "tokens_per_minute": 100000
+      },
+      "specializations": ["general", "code"],
+      "env_var": "GROQ_API_KEY"
+    },
+    "huggingface": {
+      "name": "HuggingFace",
+      "tier": 4,
+      "default_model": "meta-llama/Llama-3-8b-chat-hf",
+      "models": ["meta-llama/Llama-3-8b-chat-hf"],
+      "cost_per_1m_tokens": 0.0,
+      "rate_limits": {
+        "requests_per_minute": 60,
+        "tokens_per_minute": 50000
+      },
+      "specializations": ["general"],
+      "env_var": "HUGGINGFACE_API_KEY"
+    },
+    "wolfram": {
+      "name": "WolframAlpha",
+      "tier": 4,
+      "default_model": "short-answers",
+      "models": ["short-answers", "full-results"],
+      "cost_per_1m_tokens": 0.0,
+      "rate_limits": {
+        "requests_per_minute": 100,
+        "tokens_per_minute": 0
+      },
+      "specializations": ["math", "research"],
+      "env_var": "WOLFRAM_APP_ID"
+    }
+  },
+  "tier_labels": {
+    "1": "Free",
+    "2": "Cheap",
+    "3": "Premium",
+    "4": "Specialized"
+  },
+  "defaults": {
+    "timeout_seconds": 30,
+    "max_retries": 3,
+    "retry_backoff_factor": 1.5,
+    "default_max_tokens": 4096,
+    "default_temperature": 0.7
+  }
+}

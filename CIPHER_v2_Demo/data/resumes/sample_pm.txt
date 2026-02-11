@@ -1,0 +1,27 @@
+NAME: Taylor Brooks
+TITLE: Technical Program Manager
+LOCATION: Remote / Onsite
+
+SUMMARY
+TPM with 9+ years leading cross-functional engineering programs, platform migrations, and security/compliance initiatives.
+
+SKILLS
+- Program Delivery: Roadmaps, OKRs, stakeholder comms, risk mitigation
+- Platforms: Cloud migrations (AWS/Azure), data platform rollouts
+- Process: Agile/Scrum/Kanban, incident command, postmortems, RCAs
+- Security/Compliance: SOC2 readiness, least-privilege reviews, DR/BCP planning
+- Tools: Jira, Confluence, Miro, Lucidchart, GitHub Projects
+
+EXPERIENCE
+Northwind Systems — Technical Program Manager (2021–Present)
+- Drove multi-team migration to managed Kubernetes; launched on schedule and under budget.
+- Stood up incident response program, reducing Sev-1 resolution time by 25%.
+
+Skyline Apps — Project Manager (2016–2021)
+- Led data warehouse modernization; coordinated data team and app teams to deliver 3 new analytics products.
+
+EDUCATION
+B.S. Information Systems
+
+CERTS
+PMP, CSM

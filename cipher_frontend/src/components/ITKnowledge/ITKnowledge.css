@@ -1,0 +1,504 @@
+/**
+ * ITKnowledge.css
+ * ===============
+ * C.I.P.H.E.R. v3.0 — IT Knowledge Encyclopedia
+ * Agent H4 Build
+ *
+ * Search bar styling, concept detail layout, protocol reference
+ * table/cards, certification cards, domain browser grid,
+ * responsive layout, hover effects.
+ *
+ * Fonts: Orbitron / Rajdhani / Share Tech Mono
+ * Colors: #0a0a0f / #00d4ff / #e0e0e0
+ */
+
+/* ================================================================== */
+/*  Font imports                                                       */
+/* ================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Rajdhani:wght@300;400;500;600;700&family=Share+Tech+Mono&display=swap');
+
+/* ================================================================== */
+/*  Root / scoped reset                                                */
+/* ================================================================== */
+
+.itk-root {
+  box-sizing: border-box;
+}
+
+.itk-root *,
+.itk-root *::before,
+.itk-root *::after {
+  box-sizing: inherit;
+}
+
+/* ================================================================== */
+/*  Keyframe animations                                                */
+/* ================================================================== */
+
+@keyframes itkFadeSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes itkPulseGlow {
+  0%,
+  100% {
+    box-shadow: 0 0 8px rgba(0, 212, 255, 0.1);
+  }
+  50% {
+    box-shadow: 0 0 18px rgba(0, 212, 255, 0.25);
+  }
+}
+
+@keyframes itkShimmer {
+  0% {
+    left: -100%;
+  }
+  100% {
+    left: 200%;
+  }
+}
+
+@keyframes itkSpin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes itkCardEntry {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* ================================================================== */
+/*  Sub-tab bar                                                        */
+/* ================================================================== */
+
+.itk-tab-btn {
+  transition: all 0.25s ease;
+}
+
+.itk-tab-btn:hover {
+  border-color: #00d4ff88 !important;
+  background: rgba(0, 212, 255, 0.08) !important;
+  transform: translateY(-1px);
+}
+
+.itk-tab-btn:active {
+  transform: scale(0.97);
+}
+
+/* ================================================================== */
+/*  Search panel                                                       */
+/* ================================================================== */
+
+.itk-search-panel {
+  animation: itkFadeSlideIn 0.3s ease-out;
+}
+
+.itk-search-input:focus {
+  border-color: #00d4ff !important;
+  box-shadow: 0 0 14px rgba(0, 212, 255, 0.18) !important;
+}
+
+.itk-search-btn {
+  position: relative;
+  overflow: hidden;
+  transition: all 0.25s ease;
+}
+
+.itk-search-btn:not(:disabled):hover {
+  transform: translateY(-1px);
+  box-shadow: 0 0 22px rgba(0, 212, 255, 0.35) !important;
+}
+
+.itk-search-btn:not(:disabled):active {
+  transform: scale(0.97);
+}
+
+.itk-search-btn:not(:disabled)::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.12) 50%,
+    transparent 100%
+  );
+  animation: itkShimmer 3s ease-in-out infinite;
+}
+
+/* ================================================================== */
+/*  Autocomplete suggestions dropdown                                  */
+/* ================================================================== */
+
+.itk-suggestions {
+  animation: itkFadeSlideIn 0.2s ease-out;
+}
+
+.itk-suggestions::-webkit-scrollbar {
+  width: 4px;
+}
+
+.itk-suggestions::-webkit-scrollbar-track {
+  background: #0a0a0f;
+}
+
+.itk-suggestions::-webkit-scrollbar-thumb {
+  background: #00d4ff30;
+  border-radius: 2px;
+}
+
+/* ================================================================== */
+/*  Domain filter & level selector                                     */
+/* ================================================================== */
+
+.itk-domain-select:focus,
+.itk-protocol-search:focus,
+.itk-protocol-cat-select:focus,
+.itk-protocol-layer-select:focus {
+  border-color: #00d4ff !important;
+  box-shadow: 0 0 10px rgba(0, 212, 255, 0.12) !important;
+  outline: none;
+}
+
+.itk-level-btn {
+  transition: all 0.2s ease;
+}
+
+.itk-level-btn:hover {
+  border-color: #00d4ff88 !important;
+  background: rgba(0, 212, 255, 0.08) !important;
+  transform: translateY(-1px);
+}
+
+.itk-level-btn:active {
+  transform: scale(0.97);
+}
+
+/* ================================================================== */
+/*  Result cards                                                       */
+/* ================================================================== */
+
+.itk-result-card {
+  animation: itkCardEntry 0.35s cubic-bezier(0.25, 0.46, 0.45, 0.94) both;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease,
+    background 0.25s ease, transform 0.2s ease;
+}
+
+.itk-result-card:hover {
+  transform: translateY(-2px);
+}
+
+/* Staggered entry */
+.itk-result-card:nth-child(1) { animation-delay: 0.04s; }
+.itk-result-card:nth-child(2) { animation-delay: 0.08s; }
+.itk-result-card:nth-child(3) { animation-delay: 0.12s; }
+.itk-result-card:nth-child(4) { animation-delay: 0.16s; }
+.itk-result-card:nth-child(5) { animation-delay: 0.20s; }
+.itk-result-card:nth-child(6) { animation-delay: 0.24s; }
+.itk-result-card:nth-child(7) { animation-delay: 0.28s; }
+.itk-result-card:nth-child(8) { animation-delay: 0.32s; }
+
+/* ================================================================== */
+/*  Domain browser grid                                                */
+/* ================================================================== */
+
+.itk-domain-card {
+  animation: itkCardEntry 0.35s cubic-bezier(0.25, 0.46, 0.45, 0.94) both;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease,
+    background 0.25s ease, transform 0.2s ease;
+}
+
+.itk-domain-card:hover {
+  transform: translateY(-3px);
+}
+
+/* Staggered entry for domain cards */
+.itk-domain-card:nth-child(1) { animation-delay: 0.03s; }
+.itk-domain-card:nth-child(2) { animation-delay: 0.06s; }
+.itk-domain-card:nth-child(3) { animation-delay: 0.09s; }
+.itk-domain-card:nth-child(4) { animation-delay: 0.12s; }
+.itk-domain-card:nth-child(5) { animation-delay: 0.15s; }
+.itk-domain-card:nth-child(6) { animation-delay: 0.18s; }
+.itk-domain-card:nth-child(7) { animation-delay: 0.21s; }
+.itk-domain-card:nth-child(8) { animation-delay: 0.24s; }
+.itk-domain-card:nth-child(9) { animation-delay: 0.27s; }
+.itk-domain-card:nth-child(10) { animation-delay: 0.30s; }
+.itk-domain-card:nth-child(11) { animation-delay: 0.33s; }
+
+/* ================================================================== */
+/*  Concept detail                                                     */
+/* ================================================================== */
+
+.itk-concept-detail {
+  animation: itkFadeSlideIn 0.35s ease-out;
+}
+
+.itk-level-toggle-btn {
+  transition: all 0.2s ease;
+}
+
+.itk-level-toggle-btn:hover {
+  border-color: #00d4ff88 !important;
+  background: rgba(0, 212, 255, 0.1) !important;
+  transform: translateY(-1px);
+}
+
+.itk-level-toggle-btn:active {
+  transform: scale(0.96);
+}
+
+.itk-related-tag {
+  transition: all 0.2s ease;
+}
+
+.itk-related-tag:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 2px 8px rgba(0, 212, 255, 0.12);
+}
+
+.itk-back-btn {
+  transition: all 0.2s ease;
+}
+
+.itk-back-btn:hover {
+  background: rgba(0, 212, 255, 0.1) !important;
+  transform: translateX(-2px);
+}
+
+/* ================================================================== */
+/*  Protocol reference cards                                           */
+/* ================================================================== */
+
+.itk-protocol-card {
+  animation: itkCardEntry 0.35s cubic-bezier(0.25, 0.46, 0.45, 0.94) both;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease,
+    background 0.25s ease, transform 0.2s ease;
+}
+
+.itk-protocol-card:hover {
+  transform: translateY(-2px);
+}
+
+/* Staggered entry for protocol cards */
+.itk-protocol-card:nth-child(1) { animation-delay: 0.03s; }
+.itk-protocol-card:nth-child(2) { animation-delay: 0.06s; }
+.itk-protocol-card:nth-child(3) { animation-delay: 0.09s; }
+.itk-protocol-card:nth-child(4) { animation-delay: 0.12s; }
+.itk-protocol-card:nth-child(5) { animation-delay: 0.15s; }
+.itk-protocol-card:nth-child(6) { animation-delay: 0.18s; }
+.itk-protocol-card:nth-child(7) { animation-delay: 0.21s; }
+.itk-protocol-card:nth-child(8) { animation-delay: 0.24s; }
+.itk-protocol-card:nth-child(9) { animation-delay: 0.27s; }
+.itk-protocol-card:nth-child(10) { animation-delay: 0.30s; }
+
+/* ================================================================== */
+/*  Certification prep cards                                           */
+/* ================================================================== */
+
+.itk-cert-card {
+  animation: itkCardEntry 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94) both;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease,
+    background 0.25s ease, transform 0.2s ease;
+}
+
+.itk-cert-card:hover {
+  transform: translateY(-2px);
+}
+
+/* Staggered entry for cert cards */
+.itk-cert-card:nth-child(1) { animation-delay: 0.04s; }
+.itk-cert-card:nth-child(2) { animation-delay: 0.10s; }
+.itk-cert-card:nth-child(3) { animation-delay: 0.16s; }
+.itk-cert-card:nth-child(4) { animation-delay: 0.22s; }
+.itk-cert-card:nth-child(5) { animation-delay: 0.28s; }
+.itk-cert-card:nth-child(6) { animation-delay: 0.34s; }
+
+.itk-practice-btn {
+  transition: all 0.25s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.itk-practice-btn:not(:disabled):hover {
+  transform: translateY(-1px);
+  filter: brightness(1.15);
+  box-shadow: 0 0 14px currentColor;
+}
+
+.itk-practice-btn:not(:disabled):active {
+  transform: scale(0.97);
+}
+
+/* ================================================================== */
+/*  Error banner                                                       */
+/* ================================================================== */
+
+.itk-error-banner {
+  animation: itkFadeSlideIn 0.3s ease-out;
+}
+
+/* ================================================================== */
+/*  Scrollbar styling                                                  */
+/* ================================================================== */
+
+.itk-root ::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.itk-root ::-webkit-scrollbar-track {
+  background: #0a0a0f;
+  border-radius: 3px;
+}
+
+.itk-root ::-webkit-scrollbar-thumb {
+  background: #00d4ff30;
+  border-radius: 3px;
+}
+
+.itk-root ::-webkit-scrollbar-thumb:hover {
+  background: #00d4ff55;
+}
+
+/* ================================================================== */
+/*  Responsive layout                                                  */
+/* ================================================================== */
+
+@media (max-width: 768px) {
+  .itk-root {
+    padding: 0.75rem !important;
+  }
+
+  .itk-search-panel {
+    padding: 1rem !important;
+  }
+
+  .itk-concept-detail {
+    padding: 1rem !important;
+  }
+
+  .itk-protocol-card {
+    padding: 1rem !important;
+  }
+
+  .itk-cert-card {
+    padding: 1rem !important;
+  }
+}
+
+@media (max-width: 480px) {
+  .itk-root h1 {
+    font-size: 1.15rem !important;
+  }
+
+  .itk-tab-btn {
+    min-width: 0 !important;
+    flex: 1 1 45% !important;
+    font-size: 0.7rem !important;
+    padding: 0.45rem 0.5rem !important;
+  }
+
+  .itk-level-btn,
+  .itk-level-toggle-btn {
+    min-width: 0 !important;
+    flex: 1 1 30% !important;
+    font-size: 0.7rem !important;
+  }
+
+  .itk-domain-card,
+  .itk-protocol-card,
+  .itk-cert-card,
+  .itk-result-card {
+    padding: 0.85rem !important;
+  }
+}
+
+/* ================================================================== */
+/*  Reduced motion preferences                                         */
+/* ================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .itk-result-card,
+  .itk-domain-card,
+  .itk-protocol-card,
+  .itk-cert-card,
+  .itk-search-panel,
+  .itk-concept-detail,
+  .itk-error-banner,
+  .itk-suggestions {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .itk-tab-btn,
+  .itk-level-btn,
+  .itk-level-toggle-btn,
+  .itk-related-tag,
+  .itk-back-btn,
+  .itk-search-btn,
+  .itk-practice-btn {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .itk-search-btn::after {
+    animation: none !important;
+  }
+}
+
+/* ================================================================== */
+/*  Print styles                                                       */
+/* ================================================================== */
+
+@media print {
+  .itk-root {
+    background: #fff !important;
+    color: #111 !important;
+    padding: 1rem !important;
+  }
+
+  .itk-search-panel,
+  .itk-concept-detail,
+  .itk-protocol-card,
+  .itk-cert-card,
+  .itk-domain-card,
+  .itk-result-card {
+    border-color: #ccc !important;
+    background: #fff !important;
+    box-shadow: none !important;
+    color: #111 !important;
+  }
+
+  .itk-tab-btn,
+  .itk-search-btn,
+  .itk-back-btn,
+  .itk-practice-btn {
+    display: none !important;
+  }
+
+  .itk-suggestions {
+    display: none !important;
+  }
+}

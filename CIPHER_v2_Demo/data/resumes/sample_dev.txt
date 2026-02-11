@@ -1,0 +1,29 @@
+NAME: Jordan Rivers
+TITLE: Senior Software Engineer (Backend)
+LOCATION: Remote
+
+SUMMARY
+Backend engineer with 8+ years building distributed systems, APIs, and data pipelines. Deep experience with Python, FastAPI, PostgreSQL, Docker/K8s, and observability.
+
+SKILLS
+- Languages: Python, Go, JavaScript/TypeScript
+- Frameworks: FastAPI, Flask, Django, React (basic)
+- Data: PostgreSQL, Redis, Kafka, Elasticsearch
+- Cloud/DevOps: AWS, Docker, Kubernetes, Terraform, CI/CD (GitHub Actions)
+- Observability: Prometheus, Grafana, OpenTelemetry
+
+EXPERIENCE
+Acme Tech — Senior Software Engineer (2021–Present)
+- Designed and shipped a FastAPI microservice handling 50k+ rps with zero-downtime deployments.
+- Migrated monolith jobs to event-driven pipelines using Kafka and Faust, cutting latency by 60%.
+- Added OpenTelemetry tracing, reducing MTTR by 35%.
+
+Beta Labs — Software Engineer (2017–2021)
+- Built GraphQL and REST APIs in Django/DRF and optimized PostgreSQL queries (50% faster).
+- Containerized services with Docker, deployed via Kubernetes and Helm.
+
+EDUCATION
+B.S. Computer Science
+
+CERTS
+AWS Solutions Architect Associate

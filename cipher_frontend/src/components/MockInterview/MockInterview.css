@@ -1,0 +1,395 @@
+/* ============================================================
+   C.I.P.H.E.R. v3.0 — MockInterview Styles
+   N.O.R.M.A. Pattern: companion CSS for animations & responsive
+   Agent C3 — Mock Interview Module
+   ============================================================ */
+
+/* ---- Keyframe Animations ---- */
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slideInRight {
+  from {
+    opacity: 0;
+    transform: translateX(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes slideInLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes cyanPulse {
+  0%, 100% {
+    box-shadow: 0 0 10px rgba(0, 212, 255, 0.2),
+                0 0 20px rgba(0, 212, 255, 0.05);
+  }
+  50% {
+    box-shadow: 0 0 20px rgba(0, 212, 255, 0.4),
+                0 0 40px rgba(0, 212, 255, 0.1);
+  }
+}
+
+@keyframes scoreCountUp {
+  from {
+    opacity: 0;
+    transform: scale(0.5);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes gradeReveal {
+  0% {
+    opacity: 0;
+    transform: scale(0.3) rotateY(180deg);
+  }
+  60% {
+    transform: scale(1.1) rotateY(0deg);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) rotateY(0deg);
+  }
+}
+
+@keyframes glowPulseGreen {
+  0%, 100% {
+    text-shadow: 0 0 15px rgba(0, 255, 136, 0.4),
+                 0 0 30px rgba(0, 255, 136, 0.2);
+  }
+  50% {
+    text-shadow: 0 0 25px rgba(0, 255, 136, 0.6),
+                 0 0 50px rgba(0, 255, 136, 0.3);
+  }
+}
+
+@keyframes glowPulseCyan {
+  0%, 100% {
+    text-shadow: 0 0 15px rgba(0, 212, 255, 0.4),
+                 0 0 30px rgba(0, 212, 255, 0.2);
+  }
+  50% {
+    text-shadow: 0 0 25px rgba(0, 212, 255, 0.6),
+                 0 0 50px rgba(0, 212, 255, 0.3);
+  }
+}
+
+@keyframes glowPulseYellow {
+  0%, 100% {
+    text-shadow: 0 0 15px rgba(255, 170, 0, 0.4),
+                 0 0 30px rgba(255, 170, 0, 0.2);
+  }
+  50% {
+    text-shadow: 0 0 25px rgba(255, 170, 0, 0.6),
+                 0 0 50px rgba(255, 170, 0, 0.3);
+  }
+}
+
+@keyframes glowPulseOrange {
+  0%, 100% {
+    text-shadow: 0 0 15px rgba(255, 136, 68, 0.4),
+                 0 0 30px rgba(255, 136, 68, 0.2);
+  }
+  50% {
+    text-shadow: 0 0 25px rgba(255, 136, 68, 0.6),
+                 0 0 50px rgba(255, 136, 68, 0.3);
+  }
+}
+
+@keyframes glowPulseRed {
+  0%, 100% {
+    text-shadow: 0 0 15px rgba(255, 68, 68, 0.4),
+                 0 0 30px rgba(255, 68, 68, 0.2);
+  }
+  50% {
+    text-shadow: 0 0 25px rgba(255, 68, 68, 0.6),
+                 0 0 50px rgba(255, 68, 68, 0.3);
+  }
+}
+
+@keyframes timerTick {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.6; }
+}
+
+@keyframes listItemStagger {
+  from {
+    opacity: 0;
+    transform: translateX(-12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes progressFill {
+  from { width: 0; }
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* ---- Main Container ---- */
+
+.mock-interview-container {
+  animation: fadeInUp 0.4s ease-out;
+}
+
+/* ---- Phase Indicator ---- */
+
+.mock-interview-phase-indicator {
+  animation: fadeIn 0.5s ease-out;
+}
+
+/* ---- Phase Content Transitions ---- */
+
+.mock-interview-phase-content {
+  animation: fadeInUp 0.35s ease-out;
+}
+
+/* ---- Domain Selector ---- */
+
+.domain-selector-wrapper {
+  animation: fadeInUp 0.4s ease-out;
+}
+
+.domain-selector-grid {
+  animation: fadeIn 0.5s ease-out;
+}
+
+.domain-card {
+  transition: all 0.25s ease;
+}
+
+.domain-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 4px 16px rgba(0, 212, 255, 0.12);
+  border-color: rgba(0, 212, 255, 0.4) !important;
+}
+
+.domain-card--selected {
+  animation: cyanPulse 2.5s ease-in-out infinite;
+}
+
+.domain-card--selected:hover {
+  transform: translateY(-2px);
+}
+
+.domain-selector-summary {
+  animation: fadeIn 0.3s ease-out;
+}
+
+/* Stagger domain card entrance */
+.domain-selector-grid .domain-card:nth-child(1) { animation: fadeInUp 0.3s ease-out 0.00s backwards; }
+.domain-selector-grid .domain-card:nth-child(2) { animation: fadeInUp 0.3s ease-out 0.04s backwards; }
+.domain-selector-grid .domain-card:nth-child(3) { animation: fadeInUp 0.3s ease-out 0.08s backwards; }
+.domain-selector-grid .domain-card:nth-child(4) { animation: fadeInUp 0.3s ease-out 0.12s backwards; }
+.domain-selector-grid .domain-card:nth-child(5) { animation: fadeInUp 0.3s ease-out 0.16s backwards; }
+.domain-selector-grid .domain-card:nth-child(6) { animation: fadeInUp 0.3s ease-out 0.20s backwards; }
+.domain-selector-grid .domain-card:nth-child(7) { animation: fadeInUp 0.3s ease-out 0.24s backwards; }
+.domain-selector-grid .domain-card:nth-child(8) { animation: fadeInUp 0.3s ease-out 0.28s backwards; }
+.domain-selector-grid .domain-card:nth-child(9) { animation: fadeInUp 0.3s ease-out 0.32s backwards; }
+
+/* ---- Interview Session ---- */
+
+.interview-session-wrapper {
+  animation: slideInRight 0.4s ease-out;
+}
+
+.interview-question-card {
+  animation: fadeInUp 0.4s ease-out;
+  transition: box-shadow 0.25s ease;
+}
+
+.interview-question-card:hover {
+  box-shadow: 0 4px 20px rgba(0, 212, 255, 0.1);
+}
+
+.interview-textarea {
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.interview-textarea:focus {
+  border-color: #00d4ff !important;
+  box-shadow: 0 0 0 2px rgba(0, 212, 255, 0.15),
+              inset 0 1px 3px rgba(0, 0, 0, 0.3);
+}
+
+.interview-textarea::placeholder {
+  color: #4a4a5a;
+  font-style: italic;
+}
+
+.interview-timer {
+  animation: timerTick 2s ease-in-out infinite;
+}
+
+/* ---- Feedback Card ---- */
+
+.interview-feedback-card {
+  animation: slideInLeft 0.35s ease-out;
+}
+
+/* ---- Grade Results ---- */
+
+.grade-results-wrapper {
+  animation: fadeInUp 0.5s ease-out;
+}
+
+.grade-results-top {
+  animation: fadeIn 0.6s ease-out;
+}
+
+.grade-letter-display {
+  animation: gradeReveal 0.8s ease-out;
+}
+
+/* Letter grade glow effects based on grade level */
+
+.grade-results-wrapper[data-grade^="A"] .grade-letter-display,
+.grade-results-top .grade-letter-display {
+  /* Default glow handled via inline styles; CSS provides the animation */
+}
+
+/* Score counter animation */
+
+.grade-results-top svg {
+  animation: scoreCountUp 0.6s ease-out 0.3s backwards;
+}
+
+/* ---- Progress Bar Animation ---- */
+
+.interview-session-wrapper .progress-bar-fill {
+  animation: progressFill 0.5s ease-out;
+}
+
+/* ---- Responsive: Domain Selector Grid ---- */
+
+/* Mobile (default): 2 columns */
+@media (max-width: 575px) {
+  .domain-selector-grid {
+    grid-template-columns: repeat(2, 1fr) !important;
+    gap: 8px !important;
+  }
+
+  .grade-results-top {
+    flex-direction: column !important;
+    gap: 20px !important;
+    padding: 20px 14px !important;
+  }
+
+  .grade-letter-display {
+    font-size: 3.5rem !important;
+  }
+}
+
+/* Small mobile: 1 column for very narrow */
+@media (max-width: 359px) {
+  .domain-selector-grid {
+    grid-template-columns: 1fr !important;
+  }
+}
+
+/* Tablet: 2 columns */
+@media (min-width: 576px) and (max-width: 991px) {
+  .domain-selector-grid {
+    grid-template-columns: repeat(2, 1fr) !important;
+    gap: 12px !important;
+  }
+}
+
+/* Desktop: 3 columns */
+@media (min-width: 992px) {
+  .domain-selector-grid {
+    grid-template-columns: repeat(3, 1fr) !important;
+    gap: 14px !important;
+  }
+
+  .interview-question-card {
+    padding: 32px 28px;
+  }
+
+  .grade-results-top {
+    padding: 40px 36px;
+  }
+}
+
+/* Large Desktop: 3 columns with more space */
+@media (min-width: 1200px) {
+  .domain-selector-grid {
+    gap: 18px !important;
+  }
+
+  .grade-results-top {
+    gap: 56px;
+  }
+}
+
+/* ---- Scrollbar Styling for Textarea ---- */
+
+.interview-textarea::-webkit-scrollbar {
+  width: 6px;
+}
+
+.interview-textarea::-webkit-scrollbar-track {
+  background: #0d1117;
+  border-radius: 3px;
+}
+
+.interview-textarea::-webkit-scrollbar-thumb {
+  background: #1a2a3a;
+  border-radius: 3px;
+}
+
+.interview-textarea::-webkit-scrollbar-thumb:hover {
+  background: #2a3a4a;
+}
+
+/* ---- Print Styles (for results) ---- */
+
+@media print {
+  .mock-interview-phase-indicator,
+  .mock-interview-container button {
+    display: none !important;
+  }
+
+  .grade-results-wrapper {
+    animation: none !important;
+  }
+
+  .grade-letter-display {
+    animation: none !important;
+    text-shadow: none !important;
+  }
+}

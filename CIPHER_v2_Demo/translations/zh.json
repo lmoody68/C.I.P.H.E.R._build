@@ -1,0 +1,69 @@
+{
+  "language_code": "zh",
+  "language_name": "中文",
+  "app_name": "C.I.P.H.E.R.",
+  "app_description": "人类增强和准备集中智能平台",
+  
+  "menu": {
+    "main_title": "--- C.I.P.H.E.R. 主菜单 ---",
+    "option_1": "模拟面试",
+    "option_2": "技术问题",
+    "option_3": "网络安全问题",
+    "option_4": "查看会话历史",
+    "option_5": "就业市场情报",
+    "option_6": "技能差距分析",
+    "option_7": "语音提示开关",
+    "option_8": "选择提供商",
+    "option_9": "退出",
+    "option_10": "拼写检查开关",
+    "option_11": "更改语言",
+    "option_12": "语音转录器"
+  },
+  
+  "prompts": {
+    "select_option": "选择选项:",    "press_enter": "按回车继续",    "job_title": "搜索职位:",
+    "location": "位置 (城市、州或'远程'):",
+    "searching": "搜索'{0}'在{1}中...",
+    "enter_question": "输入您的{0}问题:"
+  },
+  
+  "messages": {
+    "welcome": "欢迎来到C.I.P.H.E.R.！让我们一起打造您的IT职业生涯。",
+    "found_jobs": "✓ 找到{0}个职位",
+    "no_jobs": "未找到职位。请尝试其他搜索词。",
+    "goodbye": "感谢使用 C.I.P.H.E.R。再见!",
+    "error": "错误: {0}",
+    "success": "成功!",
+    "language_changed": "语言已更改为: {0}"
+  },
+  
+  "job_search": {
+    "title": "--- 就业市场情报 ---"
+  },
+  
+  "skills_gap": {
+    "title": "--- 技能差距分析 ---"
+  },
+  
+  "interview": {
+    "title": "--- 模拟面试 ---"
+  },
+  
+  "language_selector": {
+    "title": "--- 更改语言 / CHANGE LANGUAGE ---",
+    "current": "当前语言: {0}",
+    "select": "选择语言 [1-12]:",
+    "option_1": "English",
+    "option_2": "Español (Spanish)",
+    "option_3": "Français (French)",
+    "option_4": "Deutsch (German)",
+    "option_5": "中文 (Chinese)",
+    "option_6": "日本語 (Japanese)",
+    "option_7": "한국어 (Korean)",
+    "option_8": "Português (Portuguese)",
+    "option_9": "Русский (Russian)",
+    "option_10": "العربية (Arabic)",
+    "option_11": "हिन्दी (Hindi)",
+    "option_12": "Italiano (Italian)"
+  }
+}

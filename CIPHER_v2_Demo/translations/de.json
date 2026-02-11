@@ -1,0 +1,71 @@
+{
+  "language_code": "de",
+  "language_name": "Deutsch",
+  "app_name": "C.I.P.H.E.R.",
+  "app_description": "Zentralisierte Intelligenzplattform zur menschlichen Verbesserung und Bereitschaft",
+  
+  "menu": {
+    "main_title": "--- C.I.P.H.E.R. HAUPTMENÜ ---",
+    "option_1": "Simuliertes Vorstellungsgespräch",
+    "option_2": "Technische Frage stellen",
+    "option_3": "Cybersicherheitsfrage stellen",
+    "option_4": "Sitzungsverlauf anzeigen",
+    "option_5": "Arbeitsmarkt-Intelligenz",
+    "option_6": "Analyse der Kompetenzlücken",
+    "option_7": "Sprachhinweise umschalten",
+    "option_8": "Anbieter auswählen",
+    "option_9": "Beenden",
+    "option_10": "Rechtschreibprüfung umschalten",
+    "option_11": "Sprache ändern",
+    "option_12": "Sprach-Transkriptor"
+  },
+  
+  "prompts": {
+    "select_option": "Option auswählen:",
+    "press_enter": "Drücken Sie die Eingabetaste, um fortzufahren",
+    "job_title": "Jobtitel zur Suche:",
+    "location": "Standort (Stadt, Bundesland oder 'Remote'):",
+    "searching": "Suche nach '{0}' in {1}...",
+    "enter_question": "Geben Sie Ihre {0}-Frage ein:"
+  },
+  
+  "messages": {
+    "welcome": "Willkommen bei C.I.P.H.E.R.! Lassen Sie uns gemeinsam Ihre IT-Karriere aufbauen.",
+    "found_jobs": "✓ {0} Jobs gefunden",
+    "no_jobs": "Keine Jobs gefunden. Versuchen Sie andere Suchbegriffe.",
+    "goodbye": "Vielen Dank für die Nutzung von C.I.P.H.E.R. Auf Wiedersehen!",
+    "error": "Fehler: {0}",
+    "success": "Erfolg!",
+    "language_changed": "Sprache geändert in: {0}"
+  },
+  
+  "job_search": {
+    "title": "--- ARBEITSMARKT-INTELLIGENZ ---"
+  },
+  
+  "skills_gap": {
+    "title": "--- ANALYSE DER KOMPETENZLÜCKEN ---"
+  },
+  
+  "interview": {
+    "title": "--- SIMULIERTES VORSTELLUNGSGESPRÄCH ---"
+  },
+  
+  "language_selector": {
+    "title": "--- SPRACHE ÄNDERN / CHANGE LANGUAGE ---",
+    "current": "Aktuelle Sprache: {0}",
+    "select": "Sprache auswählen [1-12]:",
+    "option_1": "English",
+    "option_2": "Español (Spanish)",
+    "option_3": "Français (French)",
+    "option_4": "Deutsch (German)",
+    "option_5": "中文 (Chinese)",
+    "option_6": "日本語 (Japanese)",
+    "option_7": "한국어 (Korean)",
+    "option_8": "Português (Portuguese)",
+    "option_9": "Русский (Russian)",
+    "option_10": "العربية (Arabic)",
+    "option_11": "हिन्दी (Hindi)",
+    "option_12": "Italiano (Italian)"
+  }
+}

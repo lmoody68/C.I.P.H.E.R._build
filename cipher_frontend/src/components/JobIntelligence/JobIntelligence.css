@@ -1,0 +1,310 @@
+/* ============================================================
+   C.I.P.H.E.R. v3.0 — Job Intelligence Styles
+   N.O.R.M.A. Pattern: companion CSS for animations & responsive
+   ============================================================ */
+
+/* ---- Keyframe Animations ---- */
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes skillPillPulse {
+  0%, 100% {
+    border-color: #00d4ff;
+    box-shadow: 0 0 0 rgba(0, 212, 255, 0);
+  }
+  50% {
+    border-color: #66e5ff;
+    box-shadow: 0 0 8px rgba(0, 212, 255, 0.2);
+  }
+}
+
+@keyframes gapScoreRingDraw {
+  from {
+    stroke-dashoffset: 471; /* 2 * PI * 75 (approx for 150px ring) */
+  }
+}
+
+@keyframes gapScoreRingPulse {
+  0%, 100% {
+    filter: drop-shadow(0 0 4px rgba(0, 212, 255, 0.2));
+  }
+  50% {
+    filter: drop-shadow(0 0 12px rgba(0, 212, 255, 0.4));
+  }
+}
+
+@keyframes slideInLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes slideInRight {
+  from {
+    opacity: 0;
+    transform: translateX(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes chipHoverGlow {
+  0%, 100% {
+    box-shadow: 0 0 0 rgba(0, 212, 255, 0);
+  }
+  50% {
+    box-shadow: 0 0 10px rgba(0, 212, 255, 0.25);
+  }
+}
+
+/* ---- Main Container ---- */
+
+.job-intelligence {
+  animation: fadeInUp 0.5s ease-out;
+}
+
+/* ---- Sub-tab Bar ---- */
+
+.job-intelligence__subtabs {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  overflow-x: auto;
+}
+
+.job-intelligence__subtabs::-webkit-scrollbar {
+  display: none;
+}
+
+.job-intelligence__subtab {
+  position: relative;
+  white-space: nowrap;
+}
+
+.job-intelligence__subtab:hover {
+  color: #00d4ff;
+}
+
+.job-intelligence__subtab--active::after {
+  content: '';
+  position: absolute;
+  bottom: -1px;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: #00d4ff;
+  box-shadow: 0 0 8px rgba(0, 212, 255, 0.4);
+}
+
+/* ---- Search Panel ---- */
+
+.job-intelligence__search-panel {
+  animation: fadeInUp 0.3s ease-out;
+}
+
+.job-intelligence__skills-panel {
+  animation: fadeInUp 0.3s ease-out;
+}
+
+/* ---- Job Search Form ---- */
+
+.job-search-form {
+  animation: fadeInUp 0.4s ease-out;
+}
+
+.job-search-form__input:focus {
+  border-color: #00d4ff !important;
+  box-shadow: 0 0 0 2px rgba(0, 212, 255, 0.15);
+}
+
+.job-search-form__toggle:hover {
+  opacity: 0.85;
+}
+
+.job-search-form__recent-chip:hover {
+  background: rgba(0, 212, 255, 0.15) !important;
+  border-color: #00d4ff !important;
+  color: #00d4ff !important;
+}
+
+/* ---- Job Results Grid (responsive) ---- */
+
+.job-results-list__grid {
+  animation: fadeInUp 0.4s ease-out;
+}
+
+/* ---- Job Card ---- */
+
+.job-card {
+  animation: fadeInUp 0.4s ease-out backwards;
+}
+
+.job-card:nth-child(1) { animation-delay: 0.05s; }
+.job-card:nth-child(2) { animation-delay: 0.10s; }
+.job-card:nth-child(3) { animation-delay: 0.15s; }
+.job-card:nth-child(4) { animation-delay: 0.20s; }
+.job-card:nth-child(5) { animation-delay: 0.25s; }
+.job-card:nth-child(6) { animation-delay: 0.30s; }
+.job-card:nth-child(7) { animation-delay: 0.35s; }
+.job-card:nth-child(8) { animation-delay: 0.40s; }
+.job-card:nth-child(9) { animation-delay: 0.45s; }
+.job-card:nth-child(10) { animation-delay: 0.50s; }
+
+.job-card:hover {
+  transform: translateY(-2px);
+}
+
+.job-card__skill-pill {
+  transition: all 0.2s ease;
+}
+
+.job-card__skill-pill:hover {
+  background: rgba(0, 212, 255, 0.15) !important;
+  box-shadow: 0 0 8px rgba(0, 212, 255, 0.2);
+  animation: skillPillPulse 1.5s ease-in-out infinite;
+}
+
+.job-card__view-btn:hover {
+  background: #00d4ff !important;
+  color: #0a0a0f !important;
+  box-shadow: 0 0 12px rgba(0, 212, 255, 0.3);
+}
+
+/* ---- Skills Gap Analysis ---- */
+
+.skills-gap-analysis {
+  animation: fadeInUp 0.4s ease-out;
+}
+
+.skills-gap-analysis__ring-svg {
+  animation: gapScoreRingPulse 3s ease-in-out infinite;
+}
+
+.skills-gap-analysis__ring-progress {
+  animation: gapScoreRingDraw 1.2s ease-out forwards;
+  transition: stroke-dashoffset 1s ease-out;
+}
+
+.skills-gap-analysis__columns > div:first-child {
+  animation: slideInLeft 0.5s ease-out backwards;
+  animation-delay: 0.2s;
+}
+
+.skills-gap-analysis__columns > div:last-child {
+  animation: slideInRight 0.5s ease-out backwards;
+  animation-delay: 0.3s;
+}
+
+.skills-gap-analysis__badges span {
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.skills-gap-analysis__badges span:hover {
+  transform: scale(1.08);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+}
+
+.skills-gap-analysis__recommend-item:hover {
+  background: #161b22 !important;
+}
+
+/* ---- Skills Form Inputs (focus states) ---- */
+
+.job-intelligence__input:focus {
+  border-color: #00d4ff !important;
+  box-shadow: 0 0 0 2px rgba(0, 212, 255, 0.15);
+}
+
+.job-intelligence__select:focus {
+  border-color: #00d4ff !important;
+  box-shadow: 0 0 0 2px rgba(0, 212, 255, 0.15);
+}
+
+/* ---- Placeholder States ---- */
+
+.job-intelligence__placeholder {
+  animation: fadeInUp 0.4s ease-out;
+}
+
+/* ---- Responsive Breakpoints (mobile-first) ---- */
+
+/* Mobile: default is single column */
+
+/* Tablet: 768px+ */
+@media (min-width: 768px) {
+  .job-results-list__grid {
+    grid-template-columns: repeat(2, 1fr) !important;
+    gap: 20px;
+  }
+
+  .job-search-form__row {
+    flex-direction: row;
+  }
+
+  .skills-gap-analysis__columns {
+    grid-template-columns: 1fr 1fr !important;
+  }
+}
+
+/* Desktop: 992px+ */
+@media (min-width: 992px) {
+  .job-results-list__grid {
+    gap: 24px;
+  }
+}
+
+/* Large: 1200px+ */
+@media (min-width: 1200px) {
+  .job-results-list__grid {
+    grid-template-columns: repeat(2, 1fr) !important;
+    gap: 24px;
+  }
+}
+
+/* Small Mobile: below 576px */
+@media (max-width: 575px) {
+  .job-intelligence__subtabs {
+    gap: 0 !important;
+  }
+
+  .job-intelligence__subtab {
+    flex: 1;
+    text-align: center;
+    padding-left: 8px !important;
+    padding-right: 8px !important;
+    font-size: 0.7rem !important;
+  }
+
+  .job-results-list__grid {
+    grid-template-columns: 1fr !important;
+    gap: 12px;
+  }
+
+  .skills-gap-analysis__columns {
+    grid-template-columns: 1fr !important;
+  }
+
+  .job-card__skills {
+    gap: 4px !important;
+  }
+
+  .job-card__skill-pill {
+    font-size: 0.65rem !important;
+    padding: 2px 8px !important;
+  }
+}

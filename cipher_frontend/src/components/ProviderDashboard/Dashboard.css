@@ -1,0 +1,593 @@
+/**
+ * Dashboard.css
+ * =============
+ * C.I.P.H.E.R. v3.0 -- Provider Dashboard
+ * Agent H5 Build
+ *
+ * Dashboard grid layout, status card animations, cost bar chart styling,
+ * query history scroll, responsive breakpoints, tier group headers,
+ * status dot pulse animation.
+ *
+ * Fonts: Orbitron / Rajdhani / Share Tech Mono
+ * Colors: #0a0a0f / #00d4ff / #e0e0e0
+ */
+
+/* ================================================================== */
+/*  Font imports                                                       */
+/* ================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Rajdhani:wght@300;400;500;600;700&family=Share+Tech+Mono&display=swap');
+
+/* ================================================================== */
+/*  Root / reset for component scope                                   */
+/* ================================================================== */
+
+.provider-dashboard-root {
+  box-sizing: border-box;
+}
+
+.provider-dashboard-root *,
+.provider-dashboard-root *::before,
+.provider-dashboard-root *::after {
+  box-sizing: inherit;
+}
+
+/* ================================================================== */
+/*  Dashboard grid layout                                              */
+/* ================================================================== */
+
+.pd-dashboard-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: auto auto;
+  gap: 1.5rem;
+}
+
+.pd-dashboard-grid .pd-section-full {
+  grid-column: 1 / -1;
+}
+
+/* ================================================================== */
+/*  Summary stats bar                                                  */
+/* ================================================================== */
+
+.pd-summary-stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1rem;
+}
+
+.pd-stat-card {
+  position: relative;
+  overflow: hidden;
+}
+
+.pd-stat-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, #00d4ff, transparent);
+  opacity: 0.6;
+}
+
+.pd-stat-card:hover::before {
+  opacity: 1;
+}
+
+/* ================================================================== */
+/*  Tier group headers                                                 */
+/* ================================================================== */
+
+.pd-tier-group-header {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.4rem 0;
+  margin-bottom: 0.5rem;
+}
+
+.pd-tier-group-header::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, #00d4ff33, transparent);
+}
+
+.pd-tier-group-header span {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: #00d4ff;
+  white-space: nowrap;
+}
+
+/* ================================================================== */
+/*  Provider status grid                                               */
+/* ================================================================== */
+
+.pd-provider-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 1rem;
+}
+
+/* ================================================================== */
+/*  Status card animations                                             */
+/* ================================================================== */
+
+.pd-status-card {
+  transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.pd-status-card:hover {
+  transform: translateY(-2px);
+  border-color: #00d4ff44 !important;
+  box-shadow: 0 4px 20px rgba(0, 212, 255, 0.12);
+}
+
+.pd-status-card.pd-card-active {
+  border-color: #00d4ff33 !important;
+}
+
+.pd-status-card.pd-card-inactive {
+  opacity: 0.65;
+}
+
+.pd-status-card.pd-card-inactive:hover {
+  opacity: 0.85;
+}
+
+/* Card enter animation */
+.pd-status-card-enter {
+  animation: cardSlideIn 0.35s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+}
+
+@keyframes cardSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ================================================================== */
+/*  Status dot pulse animation                                         */
+/* ================================================================== */
+
+.pd-status-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  display: inline-block;
+  flex-shrink: 0;
+  position: relative;
+}
+
+.pd-status-dot.pd-dot-online {
+  background: #00ff88;
+  box-shadow: 0 0 6px rgba(0, 255, 136, 0.5);
+}
+
+.pd-status-dot.pd-dot-online::after {
+  content: '';
+  position: absolute;
+  top: -3px;
+  left: -3px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  border: 1.5px solid #00ff88;
+  animation: statusPulse 2s ease-in-out infinite;
+}
+
+.pd-status-dot.pd-dot-offline {
+  background: #ff4444;
+  box-shadow: 0 0 6px rgba(255, 68, 68, 0.4);
+}
+
+.pd-status-dot.pd-dot-unknown {
+  background: #6a6a7a;
+  box-shadow: none;
+}
+
+@keyframes statusPulse {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0;
+    transform: scale(1.8);
+  }
+}
+
+/* ================================================================== */
+/*  Toggle switch                                                      */
+/* ================================================================== */
+
+.pd-toggle-track {
+  width: 38px;
+  height: 20px;
+  border-radius: 10px;
+  background: #1a2a3a;
+  border: 1px solid #2a3a4a;
+  position: relative;
+  cursor: pointer;
+  transition: background 0.25s ease, border-color 0.25s ease;
+  flex-shrink: 0;
+}
+
+.pd-toggle-track.pd-toggle-on {
+  background: rgba(0, 212, 255, 0.25);
+  border-color: #00d4ff;
+}
+
+.pd-toggle-thumb {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #6a6a7a;
+  position: absolute;
+  top: 1px;
+  left: 1px;
+  transition: transform 0.25s ease, background 0.25s ease;
+}
+
+.pd-toggle-on .pd-toggle-thumb {
+  transform: translateX(18px);
+  background: #00d4ff;
+  box-shadow: 0 0 6px rgba(0, 212, 255, 0.5);
+}
+
+/* ================================================================== */
+/*  Cost bar chart styling                                             */
+/* ================================================================== */
+
+.pd-cost-bar-row {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 0.6rem;
+}
+
+.pd-cost-bar-label {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 0.72rem;
+  color: #a0a0b0;
+  width: 110px;
+  flex-shrink: 0;
+  text-overflow: ellipsis;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.pd-cost-bar-track {
+  flex: 1;
+  height: 14px;
+  background: #0d1117;
+  border-radius: 3px;
+  overflow: hidden;
+  position: relative;
+}
+
+.pd-cost-bar-fill {
+  height: 100%;
+  border-radius: 3px;
+  background: linear-gradient(90deg, #00d4ff, #00d4ff99);
+  transition: width 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  position: relative;
+}
+
+.pd-cost-bar-fill::after {
+  content: '';
+  position: absolute;
+  right: 0;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  background: #00d4ff;
+  box-shadow: 0 0 6px rgba(0, 212, 255, 0.6);
+}
+
+.pd-cost-bar-value {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 0.7rem;
+  color: #e0e0e0;
+  width: 65px;
+  flex-shrink: 0;
+  text-align: right;
+}
+
+/* Daily/Weekly chart */
+.pd-daily-chart {
+  display: flex;
+  align-items: flex-end;
+  gap: 4px;
+  height: 100px;
+  padding-top: 0.5rem;
+}
+
+.pd-daily-bar-wrapper {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  height: 100%;
+  justify-content: flex-end;
+}
+
+.pd-daily-bar {
+  width: 100%;
+  min-width: 8px;
+  background: linear-gradient(180deg, #00d4ff, #00d4ff44);
+  border-radius: 2px 2px 0 0;
+  transition: height 0.4s ease;
+  position: relative;
+}
+
+.pd-daily-bar:hover {
+  background: linear-gradient(180deg, #66e5ff, #00d4ff88);
+  box-shadow: 0 0 8px rgba(0, 212, 255, 0.3);
+}
+
+.pd-daily-bar-label {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 0.55rem;
+  color: #6a6a7a;
+  text-align: center;
+}
+
+/* Budget indicator */
+.pd-budget-track {
+  width: 100%;
+  height: 8px;
+  background: #0d1117;
+  border-radius: 4px;
+  overflow: hidden;
+  position: relative;
+}
+
+.pd-budget-fill {
+  height: 100%;
+  border-radius: 4px;
+  transition: width 0.6s ease;
+}
+
+.pd-budget-fill.pd-budget-safe {
+  background: linear-gradient(90deg, #00ff88, #00ff8899);
+}
+
+.pd-budget-fill.pd-budget-warning {
+  background: linear-gradient(90deg, #ffaa00, #ffaa0099);
+}
+
+.pd-budget-fill.pd-budget-danger {
+  background: linear-gradient(90deg, #ff4444, #ff444499);
+}
+
+/* ================================================================== */
+/*  Query history scroll                                               */
+/* ================================================================== */
+
+.pd-query-history-list {
+  max-height: 420px;
+  overflow-y: auto;
+  padding-right: 4px;
+}
+
+/* Custom scrollbar */
+.pd-query-history-list::-webkit-scrollbar {
+  width: 5px;
+}
+
+.pd-query-history-list::-webkit-scrollbar-track {
+  background: #0a0a0f;
+  border-radius: 3px;
+}
+
+.pd-query-history-list::-webkit-scrollbar-thumb {
+  background: #1a2a3a;
+  border-radius: 3px;
+}
+
+.pd-query-history-list::-webkit-scrollbar-thumb:hover {
+  background: #00d4ff55;
+}
+
+/* Query entry */
+.pd-query-entry {
+  padding: 0.75rem;
+  border: 1px solid #1a2a3a;
+  border-radius: 6px;
+  margin-bottom: 0.5rem;
+  background: #0d1117;
+  cursor: pointer;
+  transition: border-color 0.2s ease, background 0.2s ease;
+}
+
+.pd-query-entry:hover {
+  border-color: #00d4ff33;
+  background: #0d111799;
+}
+
+.pd-query-entry.pd-query-expanded {
+  border-color: #00d4ff44;
+  background: #0f1520;
+}
+
+.pd-query-entry-details {
+  overflow: hidden;
+  max-height: 0;
+  opacity: 0;
+  transition: max-height 0.35s ease, opacity 0.25s ease, margin-top 0.25s ease;
+  margin-top: 0;
+}
+
+.pd-query-expanded .pd-query-entry-details {
+  max-height: 500px;
+  opacity: 1;
+  margin-top: 0.75rem;
+}
+
+/* Provider chips in query history */
+.pd-provider-chip {
+  display: inline-block;
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 0.6rem;
+  padding: 1px 6px;
+  border-radius: 4px;
+  background: rgba(0, 212, 255, 0.1);
+  color: #00d4ff;
+  border: 1px solid #00d4ff22;
+  margin-right: 4px;
+  margin-bottom: 2px;
+}
+
+/* ================================================================== */
+/*  Section titles                                                     */
+/* ================================================================== */
+
+.pd-section-title {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: #00d4ff;
+  text-transform: uppercase;
+  margin: 0 0 1rem 0;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  text-shadow: 0 0 10px rgba(0, 212, 255, 0.25);
+}
+
+.pd-section-title::before {
+  content: '';
+  display: inline-block;
+  width: 3px;
+  height: 1.1em;
+  background: #00d4ff;
+  border-radius: 2px;
+  box-shadow: 0 0 6px rgba(0, 212, 255, 0.4);
+}
+
+/* ================================================================== */
+/*  Latency indicator                                                  */
+/* ================================================================== */
+
+.pd-latency-indicator {
+  display: flex;
+  gap: 2px;
+  align-items: flex-end;
+  height: 14px;
+}
+
+.pd-latency-bar {
+  width: 3px;
+  border-radius: 1px;
+  transition: background 0.2s ease;
+}
+
+/* ================================================================== */
+/*  Responsive breakpoints                                             */
+/* ================================================================== */
+
+@media (max-width: 992px) {
+  .pd-dashboard-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .pd-summary-stats {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .pd-provider-grid {
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  }
+}
+
+@media (max-width: 768px) {
+  .pd-summary-stats {
+    grid-template-columns: 1fr 1fr;
+    gap: 0.75rem;
+  }
+
+  .pd-provider-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .pd-daily-chart {
+    height: 70px;
+  }
+
+  .pd-cost-bar-label {
+    width: 80px;
+    font-size: 0.65rem;
+  }
+
+  .pd-query-history-list {
+    max-height: 300px;
+  }
+}
+
+@media (max-width: 576px) {
+  .pd-summary-stats {
+    grid-template-columns: 1fr;
+  }
+
+  .pd-cost-bar-row {
+    flex-wrap: wrap;
+  }
+
+  .pd-cost-bar-label {
+    width: 100%;
+  }
+
+  .pd-cost-bar-value {
+    width: auto;
+  }
+}
+
+/* ================================================================== */
+/*  Utility: spin keyframe (shared with Loading)                       */
+/* ================================================================== */
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* ================================================================== */
+/*  Glow scanline effect for dashboard header                          */
+/* ================================================================== */
+
+.pd-scanline {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent 0%, #00d4ff44 30%, #00d4ff 50%, #00d4ff44 70%, transparent 100%);
+  animation: scanlineMove 4s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@keyframes scanlineMove {
+  0%, 100% {
+    transform: translateX(-100%);
+    opacity: 0;
+  }
+  50% {
+    transform: translateX(100%);
+    opacity: 1;
+  }
+}

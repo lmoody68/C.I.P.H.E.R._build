@@ -1,0 +1,71 @@
+{
+  "language_code": "ja",
+  "language_name": "日本語",
+  "app_name": "C.I.P.H.E.R.",
+  "app_description": "人間の向上と準備のための集中型インテリジェンスプラットフォーム",
+  
+  "menu": {
+    "main_title": "--- C.I.P.H.E.R. メインメニュー ---",
+    "option_1": "模擬面接",
+    "option_2": "技術的な質問をする",
+    "option_3": "サイバーセキュリティの質問をする",
+    "option_4": "セッション履歴を表示",
+    "option_5": "求人市場インテリジェンス",
+    "option_6": "スキルギャップ分析",
+    "option_7": "音声ヒントの切り替え",
+    "option_8": "プロバイダーの選択",
+    "option_9": "終了",
+    "option_10": "スペルチェックの切り替え",
+    "option_11": "言語を変更",
+    "option_12": "音声トランスクライバー"
+  },
+  
+  "prompts": {
+    "select_option": "オプションを選択:",
+    "press_enter": "Enterキーを押して続行",
+    "job_title": "検索する職種:",
+    "location": "場所(市、州または'リモート'):",
+    "searching": "{1}で'{0}'を検索中...",
+    "enter_question": "{0}の質問を入力してください:"
+  },
+  
+  "messages": {
+    "welcome": "C.I.P.H.E.R.へようこそ！一緒にあなたのITキャリアを築きましょう。",
+    "found_jobs": "✓ {0}件の求人が見つかりました",
+    "no_jobs": "求人が見つかりませんでした。別の検索語を試してください。",
+    "goodbye": "C.I.P.H.E.R.をご利用いただきありがとうございました。さようなら!",
+    "error": "エラー: {0}",
+    "success": "成功!",
+    "language_changed": "言語が変更されました: {0}"
+  },
+  
+  "job_search": {
+    "title": "--- 求人市場インテリジェンス ---"
+  },
+  
+  "skills_gap": {
+    "title": "--- スキルギャップ分析 ---"
+  },
+  
+  "interview": {
+    "title": "--- 模擬面接 ---"
+  },
+  
+  "language_selector": {
+    "title": "--- 言語を変更 / CHANGE LANGUAGE ---",
+    "current": "現在の言語: {0}",
+    "select": "言語を選択 [1-12]:",
+    "option_1": "English",
+    "option_2": "Español (Spanish)",
+    "option_3": "Français (French)",
+    "option_4": "Deutsch (German)",
+    "option_5": "中文 (Chinese)",
+    "option_6": "日本語 (Japanese)",
+    "option_7": "한국어 (Korean)",
+    "option_8": "Português (Portuguese)",
+    "option_9": "Русский (Russian)",
+    "option_10": "العربية (Arabic)",
+    "option_11": "हिन्दी (Hindi)",
+    "option_12": "Italiano (Italian)"
+  }
+}
